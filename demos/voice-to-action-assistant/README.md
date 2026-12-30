@@ -47,3 +47,7 @@ Discuss: Code-switching Hindi English NLU; Confirmation UX that stays fast; Voic
 ## Hosting
 
 Primary live: https://live-demo-lab.vercel.app/demos/voice-to-action-assistant/ (Vercel free Hobby). Mirror: GitHub Pages and Hugging Face static Space where verified in root README hosting matrix. Best alternative: Cloudflare Workers edge NLU, Firebase for action sync. Configs in repo root: netlify.toml, firebase.json, render.yaml, wrangler.toml, railway.json, deno.json.
+
+## Production architecture and cost pack
+
+See [architecture.md](architecture.md) for production reference architecture, AWS, Azure and GCP service mapping, deployment topology, resource sizing, monthly and yearly cost estimates by tier, scaling, security, observability and 18 interview discussion topics with answer pointers. Flagship platform view: [docs/production-architecture.md](../../docs/production-architecture.md).

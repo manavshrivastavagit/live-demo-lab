@@ -159,3 +159,7 @@ Connect steps: Cloudflare `wrangler pages deploy . --project-name live-demo-lab`
 ## License
 
 MIT, see LICENSE. Production figures are Manav Shrivastava confirmed delivery results. Demo code is portfolio material.
+
+## Production architecture and costs
+
+[docs/production-architecture.md](docs/production-architecture.md) covers the flagship multi-cloud platform, shared services and small-tier monthly and yearly cost summary for all 16 demos. Each demo folder `architecture.md` includes production reference architecture, AWS, Azure and GCP mapping, resource sizing, cost tiers, scaling, security, observability and interview discussion topics.

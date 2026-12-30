@@ -49,3 +49,7 @@ Evaluation numbers, edge cases and failure modes are stated on the live page and
 2. What evaluation would convince your risk team?
 3. Which step should stay human, and why?
 4. What is the cost ceiling per successful outcome?
+
+## Production architecture and cost pack
+
+See [architecture.md](architecture.md) for production reference architecture, AWS, Azure and GCP service mapping, deployment topology, resource sizing, monthly and yearly cost estimates by tier, scaling, security, observability and 18 interview discussion topics with answer pointers. Flagship platform view: [docs/production-architecture.md](../../docs/production-architecture.md).

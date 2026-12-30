@@ -47,3 +47,7 @@ Discuss: When vision model beats OCR plus rules; Confidence thresholds and revie
 ## Hosting
 
 Primary live: https://live-demo-lab.vercel.app/demos/multimodal-document-intelligence/ (Vercel free Hobby). Mirror: GitHub Pages and Hugging Face static Space where verified in root README hosting matrix. Best alternative: Render or Railway Python API for OCR workers, Supabase storage for documents. Configs in repo root: netlify.toml, firebase.json, render.yaml, wrangler.toml, railway.json, deno.json.
+
+## Production architecture and cost pack
+
+See [architecture.md](architecture.md) for production reference architecture, AWS, Azure and GCP service mapping, deployment topology, resource sizing, monthly and yearly cost estimates by tier, scaling, security, observability and 18 interview discussion topics with answer pointers. Flagship platform view: [docs/production-architecture.md](../../docs/production-architecture.md).

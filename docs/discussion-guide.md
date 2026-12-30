@@ -8,3 +8,7 @@
 6. Agree what stays human, what the cost ceiling per outcome is, and what proof would convince your risk team.
 
 Demo folders: `demos/voice-trainer`, `demos/live-copilot`, `demos/semantic-layer`, `demos/vision-bom`, `demos/agent-hub`, `demos/ticket-triage`. Each has README, architecture, code and sample data.
+
+## Production discussion
+
+Use [production-architecture.md](production-architecture.md) for the flagship multi-cloud platform, shared services and small-tier cost summary across all 16 demos. Each demo folder architecture.md carries its own sizing, monthly and yearly cost tiers, security, reliability and 18 interview questions with answer pointers.
