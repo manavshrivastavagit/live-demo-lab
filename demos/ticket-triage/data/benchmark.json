@@ -1,0 +1,9 @@
+{
+  "tfidf_accuracy": 0.938,
+  "distilbert_v2_accuracy": 0.914,
+  "lora_v2_queue_accuracy_n40": 0.95,
+  "lora_json_validity": 1.0,
+  "base_json_validity": 0.475,
+  "onnx_int8_mb": 65,
+  "onnx_accuracy_100_rows": 0.9
+}

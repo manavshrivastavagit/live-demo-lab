@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realtime Voice Agent Trainer | Live Demo Lab, Manav Shrivastava</title>
+<meta name="description" content="Realtime Voice Agent Trainer, live interactive demo by Manav Shrivastava with workflow, architecture, edge cases and scaling discussion.">
+<link rel="stylesheet" href="../../assets/styles.css"></head><body>
+<header><div class="nav"><div class="brand"><a href="../../index.html" style="color:inherit;text-decoration:none">Manav Shrivastava <span>Live Demo Lab</span></a></div>
+<nav aria-label="Demos"><a href="../voice-trainer/" aria-current="page">Realtime Voice Agent Trainer</a><a href="../live-copilot/">Live Call Copilot</a><a href="../semantic-layer/">Enterprise Semantic Layer</a><a href="../vision-bom/">Computer Vision</a><a href="../agent-hub/">Multi-Agent Operations Hub</a><a href="../ticket-triage/">Ticket Triage</a></nav></div></header>
+<main class="wrap">
+<a class="backlink" href="../../index.html">← Back to Live Demo Lab</a>
+<section class="demo" id="voice"><div class="kicker">Demo 1 of 6</div><h2>Realtime Voice Agent Trainer</h2>
+<p class="lede">Support agents practise difficult calls against an AI playing a frustrated customer, get real-time feedback nudges, and team leads get rubric reports for targeted retraining.</p>
+<div class="proof"><span class="pill"><b>1,000</b> agents trained per month</span><span class="pill">CSAT <b>70 to 80</b> in 3 months</span><span class="pill"><b>30%</b> better training performance</span><span class="pill">Rubric scoring <b>90%+</b> accuracy</span></div>
+<div class="panel"><span class="tag sim">Simulation in browser</span>
+<div class="row" style="margin-top:14px"><div><label for="vScenario">Scenario</label><select id="vScenario">
+<option value="billing">Angry billing dispute, telecom</option><option value="outage">Third outage this month</option><option value="refund">Refund refused twice</option></select></div>
+<div><label>Live coaching</label><div id="vScore" aria-live="polite">Start the call to begin scoring.</div></div></div>
+<div class="btns"><button id="vStart">Start call</button><button class="secondary" id="vSpeak">Hear customer voice</button><button class="secondary" id="vEnd">End call and score rubric</button></div>
+<div class="chat" id="vChat" aria-live="polite"><div class="msg sys">Pick a scenario and press Start call. Reply as the support agent.</div></div>
+<div id="vNudge" class="nudge" hidden></div>
+<div class="row" style="margin-top:14px"><div style="grid-column:span 2"><label for="vInput">Your reply as the agent</label><input id="vInput" placeholder="Example: I am sorry, I understand this is frustrating. I will check your bill now and stay with you until it is fixed."></div></div>
+<div class="btns"><button id="vSend">Send reply</button><button class="secondary" id="vMic">Use microphone if available</button></div>
+<div id="vRubric"></div>
+<p class="note">Scoring logic is transparent JavaScript: empathy, apology, ownership, concrete next step, clarifying question and closing commitment are detected in your replies. Production scoring runs on the call transcription against policies, guidelines, sentiment and satisfaction.</p></div>
+<div class="panel"><h3>Workflow</h3><div class="flow"><div class="stepbox"><b>1. Pick a difficult-call scenario</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>2. Customer speaks, agent replies</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>3. Live nudges coach the reply</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>4. Rubric scores six behaviours</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>5. Team lead targets retraining</b></div></div><h3>Architecture</h3><div class="arch"><div class="node"><b>Realtime voice session</b><span class="note">Audio-to-audio model with streaming and live tool calling in production</span></div><div class="node"><b>Scenario engine</b><span class="note">Frustrated-customer personas, difficulty levels, policy traps</span></div><div class="node"><b>Live coaching</b><span class="note">Signal detection for empathy, ownership, action, timeline</span></div><div class="node"><b>Post-call rubric</b><span class="note">Transcript scored against policy, sentiment and satisfaction</span></div><div class="node"><b>Analytics</b><span class="note">Per-agent and per-team gaps drive targeted retraining</span></div></div><p class="note">Full architecture, contracts, failure modes and scaling analysis: <a href="https://github.com/manavshrivastavagit/live-demo-lab/blob/main/demos/voice-trainer/architecture.md" target="_blank" rel="noopener">docs/demo-1-voice-trainer.md on GitHub</a></p></div><div class="details">
+<div class="card"><h3>Production architecture</h3><p>OpenAI Realtime audio-to-audio LLM with streaming and real-time tool calling during the live call, millisecond-level latency. There is no separate speech-to-text, reasoning and text-to-speech chain. After the call, rubric scoring runs on the transcription.</p></div>
+<div class="card"><h3>Edge cases</h3><ul><li>Customer interrupts mid-sentence, barge-in handling</li><li>Accent, noise and code-switching</li><li>Agent goes silent or reads a script robotically</li><li>Scenario drifts off policy, guardrail pulls it back</li></ul></div>
+<div class="card"><h3>Failure modes</h3><ul><li>Latency spike breaks conversation feel, fallback to shorter turns</li><li>Rubric disagreement, human calibration set and agreement tracking</li><li>Tool call timeout during call, cached account context</li></ul></div>
+<div class="card"><h3>Scaling path</h3><p>Stateless session workers, scenario library as versioned prompts, per-team rubric configs, queue-based post-call scoring. First telecom delivery took four months discovery to production, the second similar build took two months using reusable accelerators.</p></div>
+<div class="card"><h3>Security and governance</h3><p>Synthetic customer personas, no real customer data in training, call recording consent, PII redaction in transcripts, rubric versioning with sign-off.</p></div>
+<div class="card"><h3>Discuss with me</h3><ul><li>Audio-to-audio versus chained pipeline, latency and control trade-off</li><li>How rubric accuracy was validated against human reviewers</li><li>Cost per training session at 1,000 agents a month</li></ul></div>
+</div></section>
+<div class="pager"><a href="../../index.html">← Back to Live Demo Lab</a><a href="../live-copilot/">Next: Live Call Copilot →</a></div>
+</main>
+<footer><div class="foot"><span>Manav Shrivastava, Live Demo Lab</span><span>Synthetic data only, runs in your browser, nothing you type leaves this page</span><a href="../../index.html">All demos</a><a href="https://github.com/manavshrivastavagit/live-demo-lab" target="_blank" rel="noopener">Code and architecture on GitHub</a></div></footer>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,8 @@
+{
+  "note": "Synthetic warehouse aggregates, mirrored in app.js",
+  "tables": [
+    "semantic.sales",
+    "semantic.customers",
+    "semantic.products"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "note": "Synthetic agent plans for launch, churn and vendor tasks, mirrored in app.js",
+  "agents": [
+    "Planner",
+    "Retriever",
+    "Drafter",
+    "Critic",
+    "Approver"
+  ]
+}

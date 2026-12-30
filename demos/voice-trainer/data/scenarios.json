@@ -1,0 +1,7 @@
+{
+  "billing": [
+    "This is the third month my bill is wrong.",
+    "I already called twice. Why should I believe you this time?"
+  ],
+  "note": "Synthetic scenarios, mirrored in app.js for zero-build reliability"
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-Agent Operations Hub | Live Demo Lab, Manav Shrivastava</title>
+<meta name="description" content="Multi-Agent Operations Hub, live interactive demo by Manav Shrivastava with workflow, architecture, edge cases and scaling discussion.">
+<link rel="stylesheet" href="../../assets/styles.css"></head><body>
+<header><div class="nav"><div class="brand"><a href="../../index.html" style="color:inherit;text-decoration:none">Manav Shrivastava <span>Live Demo Lab</span></a></div>
+<nav aria-label="Demos"><a href="../voice-trainer/">Realtime Voice Agent Trainer</a><a href="../live-copilot/">Live Call Copilot</a><a href="../semantic-layer/">Enterprise Semantic Layer</a><a href="../vision-bom/">Computer Vision</a><a href="../agent-hub/" aria-current="page">Multi-Agent Operations Hub</a><a href="../ticket-triage/">Ticket Triage</a></nav></div></header>
+<main class="wrap">
+<a class="backlink" href="../../index.html">← Back to Live Demo Lab</a>
+<section class="demo" id="agents"><div class="kicker">Demo 5 of 6</div><h2>Multi-Agent Operations Hub</h2>
+<p class="lede">Give the hub a task. Planner, retriever, drafter, critic and approver agents run in the open, with tool calls, latency and cost per step.</p>
+<div class="proof"><span class="pill"><b>30</b> agents</span><span class="pill"><b>500</b> users</span><span class="pill"><b>5,000</b> queries per day</span></div>
+<div class="panel"><span class="tag sim">Simulation in browser</span>
+<label for="aTask">Task</label><select id="aTask">
+<option value="launch">Draft a launch brief for a new AI support product</option>
+<option value="churn">Analyse churn risk and propose a save play</option>
+<option value="vendor">Compare three vendors for a data platform</option></select>
+<div class="btns"><button id="aRun">Run agent team</button></div>
+<div class="trace" id="aTrace" aria-live="polite"></div><div id="aFinal"></div>
+<p class="note">Latency and cost figures in this simulation are illustrative per-step estimates to show the observability pattern, not production billing data.</p></div>
+<div class="panel"><h3>Workflow</h3><div class="flow"><div class="stepbox"><b>1. Task submitted</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>2. Planner breaks it into steps</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>3. Specialist agents execute with tools</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>4. Critic checks quality and policy</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>5. Approver gate before anything ships</b></div></div><h3>Architecture</h3><div class="arch"><div class="node"><b>Orchestrator</b><span class="note">Planning, routing, retries and budget control</span></div><div class="node"><b>Specialist agents</b><span class="note">Research, drafting, data and support agents with tools</span></div><div class="node"><b>Tool layer</b><span class="note">MCP tools with permissions and audit logs</span></div><div class="node"><b>Critic and approver</b><span class="note">Quality, policy and human approval gates</span></div><div class="node"><b>Observability</b><span class="note">Trace, latency and cost per step, replayable</span></div></div><p class="note">Full architecture, contracts, failure modes and scaling analysis: <a href="https://github.com/manavshrivastavagit/live-demo-lab/blob/main/demos/agent-hub/architecture.md" target="_blank" rel="noopener">docs/demo-5-agent-hub.md on GitHub</a></p></div><div class="details">
+<div class="card"><h3>Production architecture</h3><p>Orchestrator routes to specialist agents with scoped tools, shared memory with provenance, critic and approver gates before anything reaches a user or a system of record.</p></div>
+<div class="card"><h3>Edge cases</h3><ul><li>Agents loop without progress, step and cost budgets stop them</li><li>Retriever finds conflicting sources, critic flags it</li><li>Tool returns partial data, drafter must say so</li></ul></div>
+<div class="card"><h3>Failure modes</h3><ul><li>Confident wrong draft, approver gate and citations</li><li>Cost runaway, per-task token ceiling</li><li>Tool permission leak, least-privilege tool scopes</li></ul></div>
+<div class="card"><h3>Scaling path</h3><p>Queue-based orchestration, model routing by step difficulty, caching retrieval, trace sampling for evaluation. 5,000 queries a day needs budgets and observability from day one.</p></div>
+<div class="card"><h3>Security and governance</h3><p>Tool allow-lists per agent, human approval for external actions, full trace retention for audit.</p></div>
+<div class="card"><h3>Discuss with me</h3><ul><li>When multi-agent beats one good prompt</li><li>Evaluation of agent traces, not only final answers</li><li>Cost governance across 30 agents</li></ul></div>
+</div></section>
+<div class="pager"><a href="../vision-bom/">← Previous: Computer Vision, Drawing to BOM and Quotation</a><a href="../ticket-triage/">Next: Ticket Triage, Fine-Tuning Ladder →</a></div>
+</main>
+<footer><div class="foot"><span>Manav Shrivastava, Live Demo Lab</span><span>Synthetic data only, runs in your browser, nothing you type leaves this page</span><a href="../../index.html">All demos</a><a href="https://github.com/manavshrivastavagit/live-demo-lab" target="_blank" rel="noopener">Code and architecture on GitHub</a></div></footer>
+<script src="app.js"></script>
+</body></html>

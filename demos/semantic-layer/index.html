@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enterprise Semantic Layer, Text-to-SQL | Live Demo Lab, Manav Shrivastava</title>
+<meta name="description" content="Enterprise Semantic Layer, Text-to-SQL, live interactive demo by Manav Shrivastava with workflow, architecture, edge cases and scaling discussion.">
+<link rel="stylesheet" href="../../assets/styles.css"></head><body>
+<header><div class="nav"><div class="brand"><a href="../../index.html" style="color:inherit;text-decoration:none">Manav Shrivastava <span>Live Demo Lab</span></a></div>
+<nav aria-label="Demos"><a href="../voice-trainer/">Realtime Voice Agent Trainer</a><a href="../live-copilot/">Live Call Copilot</a><a href="../semantic-layer/" aria-current="page">Enterprise Semantic Layer</a><a href="../vision-bom/">Computer Vision</a><a href="../agent-hub/">Multi-Agent Operations Hub</a><a href="../ticket-triage/">Ticket Triage</a></nav></div></header>
+<main class="wrap">
+<a class="backlink" href="../../index.html">← Back to Live Demo Lab</a>
+<section class="demo" id="semantic"><div class="kicker">Demo 3 of 6</div><h2>Enterprise Semantic Layer, Text-to-SQL</h2>
+<p class="lede">Business users ask questions in plain language. The semantic layer grounds the question in governed metrics, generates SQL, enforces guardrails and shows lineage.</p>
+<div class="proof"><span class="pill"><b>1,000</b> users</span><span class="pill"><b>100</b> agents</span><span class="pill"><b>50</b> queries per user per day</span><span class="pill">MCP and A2A tooling</span></div>
+<div class="panel"><span class="tag sim">Simulation, sample warehouse in browser</span>
+<div class="btns" id="sPresets"></div>
+<label for="sQ">Ask a question about the sample sales warehouse</label>
+<input id="sQ" value="Revenue by region this quarter">
+<div class="btns"><button id="sRun">Run question</button></div>
+<div id="sOut" aria-live="polite"></div>
+<p class="note">Try: top products by revenue, orders by month, return rate by category, revenue by channel, average order value by region. A rule-based parser maps your words to governed metrics, the same grounding idea a semantic layer provides to an LLM in production.</p></div>
+<div class="panel"><h3>Workflow</h3><div class="flow"><div class="stepbox"><b>1. Business user asks a question</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>2. Semantic layer maps terms to metrics</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>3. Guardrails validate the query</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>4. SQL runs on the warehouse</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>5. Answer returns with lineage</b></div></div><h3>Architecture</h3><div class="arch"><div class="node"><b>Semantic model</b><span class="note">Certified metrics, dimensions, joins and business terms</span></div><div class="node"><b>Query planner</b><span class="note">Natural language to governed SQL, no free-form tables</span></div><div class="node"><b>Guardrails</b><span class="note">Read-only, row limits, role-based access, cost caps</span></div><div class="node"><b>MCP tools</b><span class="note">Agents call certified tools, never raw database access</span></div><div class="node"><b>Lineage and audit</b><span class="note">Every answer traces to source tables and owner</span></div></div><p class="note">Full architecture, contracts, failure modes and scaling analysis: <a href="https://github.com/manavshrivastavagit/live-demo-lab/blob/main/demos/semantic-layer/architecture.md" target="_blank" rel="noopener">docs/demo-3-semantic-layer.md on GitHub</a></p></div><div class="details">
+<div class="card"><h3>Production architecture</h3><p>Knowledge graph and semantic models define metrics once. Agents call governed tools over MCP, agent-to-agent handoffs use A2A, SQL is generated against the semantic layer, never raw tables.</p></div>
+<div class="card"><h3>Edge cases</h3><ul><li>Ambiguous metric, revenue gross or net, clarify or default with label</li><li>Question outside governed scope, refuse with explanation</li><li>Row-level security differs by user role</li></ul></div>
+<div class="card"><h3>Failure modes</h3><ul><li>Hallucinated join, blocked by semantic model constraints</li><li>Expensive query, cost guardrail and timeout</li><li>Stale definition, metric versioning and ownership</li></ul></div>
+<div class="card"><h3>Scaling path</h3><p>Metric store shared by BI and agents, result caching, query federation, usage analytics to retire unused metrics. 50 queries per user per day across 1,000 users is a caching and governance problem first, a model problem second.</p></div>
+<div class="card"><h3>Security and governance</h3><p>Read-only execution, PII columns excluded from semantic models, every query logged with user, metric version and lineage.</p></div>
+<div class="card"><h3>Discuss with me</h3><ul><li>Semantic layer versus direct text-to-SQL accuracy</li><li>MCP tool design for governed data access</li><li>Who owns a metric definition when teams disagree</li></ul></div>
+</div></section>
+<div class="pager"><a href="../live-copilot/">← Previous: Live Call Copilot</a><a href="../vision-bom/">Next: Computer Vision, Drawing to BOM and Quotation →</a></div>
+</main>
+<footer><div class="foot"><span>Manav Shrivastava, Live Demo Lab</span><span>Synthetic data only, runs in your browser, nothing you type leaves this page</span><a href="../../index.html">All demos</a><a href="https://github.com/manavshrivastavagit/live-demo-lab" target="_blank" rel="noopener">Code and architecture on GitHub</a></div></footer>
+<script src="app.js"></script>
+</body></html>

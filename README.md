@@ -12,12 +12,12 @@ Book, AI at Scale: https://www.amazon.in/dp/B0GR1R17YR
 
 | Demo | Live link | Production proof | Public demo honesty |
 |---|---|---|---|
-| Voice Agent Trainer | https://live-demo-lab.vercel.app/demos/voice-trainer | 1,000 agents/month, CSAT 70 to 80, 30% better training | Browser simulation, transparent rubric logic |
-| Live Call Copilot | https://live-demo-lab.vercel.app/demos/live-copilot | 5,000 calls/day, 20 to 10 min resolution, retention +5% | Browser simulation |
-| Semantic Layer Text-to-SQL | https://live-demo-lab.vercel.app/demos/semantic-layer | 1,000 users, 100 agents, 50 queries/user/day | Sample warehouse, rule-based parser |
-| Drawing to BOM | https://live-demo-lab.vercel.app/demos/vision-bom | 1,000 quotations/month, 5 days to 1 day | Canvas heuristic, labelled |
-| Multi-Agent Hub | https://live-demo-lab.vercel.app/demos/agent-hub | 30 agents, 500 users, 5,000 queries/day | Browser simulation, illustrative cost |
-| Ticket Triage Ladder | https://live-demo-lab.vercel.app/demos/ticket-triage | 1,000 tickets/day, 90% accuracy, 10% human-in-loop | Keyword demo plus real models on Hugging Face |
+| Voice Agent Trainer | https://live-demo-lab.vercel.app/demos/voice-trainer/ | 1,000 agents/month, CSAT 70 to 80, 30% better training | Browser simulation, transparent rubric logic |
+| Live Call Copilot | https://live-demo-lab.vercel.app/demos/live-copilot/ | 5,000 calls/day, 20 to 10 min resolution, retention +5% | Browser simulation |
+| Semantic Layer Text-to-SQL | https://live-demo-lab.vercel.app/demos/semantic-layer/ | 1,000 users, 100 agents, 50 queries/user/day | Sample warehouse, rule-based parser |
+| Drawing to BOM | https://live-demo-lab.vercel.app/demos/vision-bom/ | 1,000 quotations/month, 5 days to 1 day | Canvas heuristic, labelled |
+| Multi-Agent Hub | https://live-demo-lab.vercel.app/demos/agent-hub/ | 30 agents, 500 users, 5,000 queries/day | Browser simulation, illustrative cost |
+| Ticket Triage Ladder | https://live-demo-lab.vercel.app/demos/ticket-triage/ | 1,000 tickets/day, 90% accuracy, 10% human-in-loop | Keyword demo plus real models on Hugging Face |
 
 Real models and Space: https://huggingface.co/manavshrivastava and https://huggingface.co/spaces/manavshrivastava/ticket-triage
 
@@ -32,7 +32,7 @@ flowchart TD
   Repo --> Discussion[Client discussion: architecture, edge cases, scale, cost, governance]
 ```
 
-Design choice: landing page `index.html` plus one page per demo under `demos/`, shared `assets/styles.css` and one small JavaScript file per demo under `assets/`. No external CDN, no API keys, no server cost, nothing typed by a visitor leaves the browser. Each demo page carries its workflow, architecture, edge cases, failure modes and scaling path. Production systems behind each demo use the architectures in `docs/`.
+Design choice: landing page `index.html` plus one folder per demo under `demos/<name>/` containing `index.html`, `app.js`, `README.md`, `architecture.md` and `data/`, with shared `assets/styles.css`. No external CDN, no API keys, no server cost, nothing typed by a visitor leaves the browser. Each demo page carries its workflow, architecture, edge cases, failure modes and scaling path. Production systems behind each demo use the architectures in `docs/`.
 
 ## Tech stack
 
@@ -57,14 +57,31 @@ Hugging Face: model demos live as Spaces linked above, static Spaces run quantiz
 
 Ticket triage ladder measured results: TF-IDF 0.938 accuracy, DistilBERT v2 0.914, LoRA v2 queue accuracy 0.950 on n=40 with JSON validity 1.0 versus 0.475 base, ONNX int8 65 MB at 0.900 on 100 test rows. Baselines are reported even when they beat larger models.
 
+## Repository structure
+
+```text
+live-demo-lab/
+  index.html                 landing page, six demo cards
+  assets/styles.css          shared design system
+  demos/
+    voice-trainer/           index.html, app.js, README.md, architecture.md, data/
+    live-copilot/            same structure
+    semantic-layer/          same, plus warehouse sample data
+    vision-bom/              same, plus component catalogue data
+    agent-hub/               same, plus agent plan data
+    ticket-triage/           same, plus benchmark data
+  docs/architecture.md       overall architecture
+  docs/discussion-guide.md   client meeting discussion guide
+```
+
 ## Per-demo architecture
 
-- [Realtime Voice Agent Trainer](docs/demo-1-voice-trainer.md)
-- [Live Call Copilot](docs/demo-2-live-call-copilot.md)
-- [Enterprise Semantic Layer, Text-to-SQL](docs/demo-3-semantic-layer.md)
-- [Computer Vision, Drawing to BOM](docs/demo-4-vision-bom.md)
-- [Multi-Agent Operations Hub](docs/demo-5-agent-hub.md)
-- [Ticket Triage, Fine-Tuning Ladder](docs/demo-6-ticket-triage.md)
+- [Realtime Voice Agent Trainer](demos/voice-trainer/architecture.md)
+- [Live Call Copilot](demos/live-copilot/architecture.md)
+- [Enterprise Semantic Layer, Text-to-SQL](demos/semantic-layer/architecture.md)
+- [Computer Vision, Drawing to BOM](demos/vision-bom/architecture.md)
+- [Multi-Agent Operations Hub](demos/agent-hub/architecture.md)
+- [Ticket Triage, Fine-Tuning Ladder](demos/ticket-triage/architecture.md)
 - [Overall architecture](docs/architecture.md)
 
 ## Security and data
