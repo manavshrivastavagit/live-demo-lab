@@ -193,16 +193,23 @@ function warpGarment(point, flip, W) {
 
 // Affine warp of one source triangle onto one destination triangle.
 function drawTriangle(s0, s1, s2, d0, d1, d2) {
-  const denom = (s1.y - s2.y) * (s0.x - s2.x) + (s2.x - s1.x) * (s0.y - s2.y);
-  if (!denom) return;
-  const a = ((s1.y - s2.y) * (d0.x - d2.x) + (s2.x - s1.x) * (d0.y - d2.y)) / denom;
-  const b = ((s2.y - s0.y) * (d0.x - d2.x) + (s0.x - s2.x) * (d0.y - d2.y)) / denom;
+  const u = { x: s0.x - s2.x, y: s0.y - s2.y }, v = { x: s1.x - s2.x, y: s1.y - s2.y };
+  const du = { x: d0.x - d2.x, y: d0.y - d2.y }, dv = { x: d1.x - d2.x, y: d1.y - d2.y };
+  const det = u.x * v.y - v.x * u.y;
+  if (!det) return;
+  const a = (du.x * v.y - dv.x * u.y) / det;
+  const b = (-du.x * v.x + dv.x * u.x) / det;
   const c = d2.x - a * s2.x - b * s2.y;
-  const d = ((s1.y - s2.y) * (d0.y - d2.y) + (s2.x - s1.x) * (d0.y - d2.y)) / denom;
-  const e = ((s2.y - s0.y) * (d0.y - d2.y) + (s0.x - s2.x) * (d0.y - d2.y)) / denom;
+  const d = (du.y * v.y - dv.y * u.y) / det;
+  const e = (-du.y * v.x + dv.y * u.x) / det;
   const f = d2.y - d * s2.x - e * s2.y;
+  // Expand the clip triangle by 1px from its centroid so neighbouring
+  // triangles overlap slightly and no hairline seams show between cells.
+  const cx = (d0.x + d1.x + d2.x) / 3, cy = (d0.y + d1.y + d2.y) / 3;
+  const grow = p => { const dx = p.x - cx, dy = p.y - cy, m = Math.hypot(dx, dy) || 1; return { x: p.x + dx / m, y: p.y + dy / m }; };
+  const g0 = grow(d0), g1 = grow(d1), g2 = grow(d2);
   ctx.save();
-  ctx.beginPath(); ctx.moveTo(d0.x, d0.y); ctx.lineTo(d1.x, d1.y); ctx.lineTo(d2.x, d2.y); ctx.closePath(); ctx.clip();
+  ctx.beginPath(); ctx.moveTo(g0.x, g0.y); ctx.lineTo(g1.x, g1.y); ctx.lineTo(g2.x, g2.y); ctx.closePath(); ctx.clip();
   ctx.transform(a, d, b, e, c, f);
   ctx.drawImage(garmentCanvas, 0, 0);
   ctx.restore();
