@@ -12,12 +12,12 @@ Book, AI at Scale: https://www.amazon.in/dp/B0GR1R17YR
 
 | Demo | Live link | Production proof | Public demo honesty |
 |---|---|---|---|
-| Voice Agent Trainer | https://live-demo-lab.vercel.app#voice | 1,000 agents/month, CSAT 70 to 80, 30% better training | Browser simulation, transparent rubric logic |
-| Live Call Copilot | https://live-demo-lab.vercel.app#copilot | 5,000 calls/day, 20 to 10 min resolution, retention +5% | Browser simulation |
-| Semantic Layer Text-to-SQL | https://live-demo-lab.vercel.app#semantic | 1,000 users, 100 agents, 50 queries/user/day | Sample warehouse, rule-based parser |
-| Drawing to BOM | https://live-demo-lab.vercel.app#vision | 1,000 quotations/month, 5 days to 1 day | Canvas heuristic, labelled |
-| Multi-Agent Hub | https://live-demo-lab.vercel.app#agents | 30 agents, 500 users, 5,000 queries/day | Browser simulation, illustrative cost |
-| Ticket Triage Ladder | https://live-demo-lab.vercel.app#triage | 1,000 tickets/day, 90% accuracy, 10% human-in-loop | Keyword demo plus real models on Hugging Face |
+| Voice Agent Trainer | https://live-demo-lab.vercel.app/demos/voice-trainer | 1,000 agents/month, CSAT 70 to 80, 30% better training | Browser simulation, transparent rubric logic |
+| Live Call Copilot | https://live-demo-lab.vercel.app/demos/live-copilot | 5,000 calls/day, 20 to 10 min resolution, retention +5% | Browser simulation |
+| Semantic Layer Text-to-SQL | https://live-demo-lab.vercel.app/demos/semantic-layer | 1,000 users, 100 agents, 50 queries/user/day | Sample warehouse, rule-based parser |
+| Drawing to BOM | https://live-demo-lab.vercel.app/demos/vision-bom | 1,000 quotations/month, 5 days to 1 day | Canvas heuristic, labelled |
+| Multi-Agent Hub | https://live-demo-lab.vercel.app/demos/agent-hub | 30 agents, 500 users, 5,000 queries/day | Browser simulation, illustrative cost |
+| Ticket Triage Ladder | https://live-demo-lab.vercel.app/demos/ticket-triage | 1,000 tickets/day, 90% accuracy, 10% human-in-loop | Keyword demo plus real models on Hugging Face |
 
 Real models and Space: https://huggingface.co/manavshrivastava and https://huggingface.co/spaces/manavshrivastava/ticket-triage
 
@@ -32,7 +32,7 @@ flowchart TD
   Repo --> Discussion[Client discussion: architecture, edge cases, scale, cost, governance]
 ```
 
-Design choice: the public lab is one self-contained `index.html`, inline CSS and JavaScript, no external CDN, no API keys, no server cost, nothing typed by a visitor leaves the browser. Production systems behind each demo use the architectures in `docs/`.
+Design choice: landing page `index.html` plus one page per demo under `demos/`, shared `assets/styles.css` and one small JavaScript file per demo under `assets/`. No external CDN, no API keys, no server cost, nothing typed by a visitor leaves the browser. Each demo page carries its workflow, architecture, edge cases, failure modes and scaling path. Production systems behind each demo use the architectures in `docs/`.
 
 ## Tech stack
 
@@ -49,7 +49,7 @@ python3 -m http.server 8000
 
 ## Deploy
 
-Vercel: import this repo, framework preset Other, no build command, output root. Or deploy the single file with the Vercel CLI or connector.
+Vercel: import this repo, framework preset Other, no build command, output root. Clean URLs are enabled in `vercel.json`, so demo pages resolve without the `.html` suffix.
 GitHub Pages: enable Pages on the main branch root.
 Hugging Face: model demos live as Spaces linked above, static Spaces run quantized models in the browser.
 
