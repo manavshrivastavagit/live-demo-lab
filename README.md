@@ -141,8 +141,8 @@ Primary live host is Vercel. Mirrors and configs below are honest about status, 
 | Service | Best fit | Free catch | Status |
 |---|---|---|---|
 | Vercel Hobby | All 16 demos, static plus serverless | Personal non-commercial, function limits | Live https://live-demo-lab.vercel.app |
-| GitHub Pages | Static mirror of full lab | Public repo, bandwidth fair use | Mirror via gh-pages branch, verify URL in repo settings |
-| Hugging Face Spaces static | Model and browser inference demos | Static free, Gradio or Docker may need PRO | Static Space mirror attempted, see landing footer for verified link |
+| GitHub Pages | Static mirror of full lab | Public repo, bandwidth fair use | gh-pages branch ready, enable Pages in repo Settings, Pages, branch gh-pages to go live at manavshrivastavagit.github.io/live-demo-lab/ |
+| Hugging Face Spaces static | Model and browser inference demos | Static free, Gradio or Docker may need PRO | Live https://huggingface.co/spaces/manavshrivastava/live-demo-lab |
 | Cloudflare Pages and Workers | Static mirror, edge guardrails, MCP tools | Workers request and CPU limits | Config ready wrangler.toml, account connect needed |
 | Netlify | Static mirror | Credit based free plan | Config ready netlify.toml, account connect needed |
 | Firebase Hosting | Static plus Firestore sync | Spark plan quotas | Config ready firebase.json, account connect needed |
