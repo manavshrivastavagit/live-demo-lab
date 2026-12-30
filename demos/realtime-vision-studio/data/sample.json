@@ -1,13 +1,1 @@
-{
-  "demo": "realtime-vision-studio",
-  "title": "Realtime Vision Studio",
-  "synthetic": true,
-  "workflow": [
-    "Frames captured from camera or sample scene",
-    "Detector or pose model runs on device",
-    "Tracker keeps identities across frames",
-    "Gesture and event logic fires actions",
-    "Metrics stream shows FPS and latency"
-  ],
-  "note": "Sample data mirrored in app.js for zero-build reliability."
-}
+{"demo":"realtime-vision-studio","modes":{"face":{"model":"BlazeFace short range float16, boxes plus 6 keypoints","modelUrl":"https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite","options":{"minDetectionConfidence":0.1},"sizeMb":0.2,"task":"FaceDetector"},"hand":{"model":"Hand Landmarker float16, 21 landmarks, up to 2 hands, gesture from landmark geometry","modelUrl":"https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task","options":{"numHands":2},"sizeMb":7.8,"task":"HandLandmarker"},"objects":{"model":"EfficientDet-Lite0 float16, 80 COCO classes","modelUrl":"https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite","options":{"maxResults":20,"scoreThreshold":0.1},"sizeMb":7.3,"task":"ObjectDetector"},"pose":{"model":"Pose Landmarker Lite float16, 33 body landmarks","modelUrl":"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task","options":{"numPoses":1},"sizeMb":5.8,"task":"PoseLandmarker"}},"note":"No sample scene and no synthetic detections. Real MediaPipe models run in the browser on the visitor webcam, uploaded image or uploaded video. Frames never leave the device. This file is the model configuration mirrored in app.js.","realInference":true,"runtime":{"bundle":"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs","delegates":["GPU","CPU fallback"],"library":"@mediapipe/tasks-vision","version":"0.10.14","wasm":"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"},"synthetic":false,"title":"Realtime Vision Studio","workflow":["Camera, image or video frames captured locally","Frame preprocessed to model input tensor by MediaPipe runtime","Model inference on GPU delegate with CPU fallback","Postprocess, confidence threshold, boxes, landmarks, gesture geometry","Canvas overlay, live labels, FPS, inference ms, session stats"]}

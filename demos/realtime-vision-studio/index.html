@@ -1,33 +1,89 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Realtime Vision Studio | Personal Lab, Live Demo Lab, Manav Shrivastava</title>
-<meta name="description" content="Object tracking, pose and gesture modes with FPS and latency meter, on-device privacy. Personal Lab demo by Manav Shrivastava with workflow, architecture, edge cases and scaling discussion.">
-<link rel="stylesheet" href="../../assets/styles.css"></head><body>
+<meta name="description" content="Real webcam computer vision in the browser: object detection, face detection, hand tracking with gestures and pose tracking using MediaPipe models running on-device. Personal Lab demo by Manav Shrivastava.">
+<link rel="stylesheet" href="../../assets/styles.css">
+<style>
+.stage{position:relative;width:100%;background:#060c18;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:240px}
+.stage video,.stage img{display:block;width:100%;height:auto}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;border-radius:0;pointer-events:none}
+.stage .placeholder{padding:56px 22px;text-align:center;color:var(--muted)}
+.mirror{transform:scaleX(-1)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.statgrid .stat{padding:12px}.statgrid .stat b{font-size:1.25rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:#0b1426;border-radius:999px;padding:5px 11px;font-size:.88rem}
+.chip b{color:var(--accent)}
+label.check{display:flex;gap:8px;align-items:center;color:var(--text);font-size:.95rem;margin-top:26px}
+input[type=file]{padding:9px 12px}
+</style></head><body>
 <header><div class="nav"><div class="brand"><a href="../../index.html" style="color:inherit;text-decoration:none">Manav Shrivastava <span>Live Demo Lab</span></a></div>
 <nav aria-label="Demos"><a href="../voice-trainer/">Realtime Voice Agent Trainer</a><a href="../live-copilot/">Live Call Copilot</a><a href="../semantic-layer/">Enterprise Semantic Layer</a><a href="../../index.html#personal-lab">Personal Lab</a></nav></div></header>
 <main class="wrap">
 <a class="backlink" href="../../index.html#personal-lab">← Back to Personal Lab</a>
 <section class="demo"><div class="kicker">Personal Lab demo 2 of 10</div><h2>Realtime Vision Studio</h2>
-<p class="lede">Run the animated sample scene or enable your webcam. Switch between object tracking, pose skeleton and gesture modes and watch frame rate and latency update live. Camera frames stay on your device.</p>
-<p class="note"><b>Personal Lab:</b> built personally by Manav to explore the latest AI technology hands-on. Distinct from the nine production enterprise solutions in the Enterprise Demos section. Synthetic data only, runs in your browser, nothing you type or upload leaves this page.</p>
-<div class="proof"><span class="pill"><b>Personal Lab</b></span><span class="pill">Webcam optional</span><span class="pill">FPS and latency meter</span><span class="pill">On-device privacy</span></div>
-<div class="panel"><span class="tag sim">Browser canvas, camera optional</span><div style="margin-top:14px"><div class="row"><div><label for="visMode">Mode</label><select id="visMode"><option value="detect">Object detection and tracking</option><option value="pose">Pose skeleton</option><option value="gesture">Gesture recognition</option></select></div>
-<div><label>Performance</label><p class="note" id="visPerf">FPS 0 · frame latency 0 ms · objects 0</p></div></div>
-<canvas id="visCanvas" width="900" height="420" aria-label="Vision sample scene"></canvas>
-<video id="visVideo" autoplay muted playsinline style="display:none;width:100%;border-radius:16px;margin-top:10px"></video>
-<div class="btns"><button id="visStart">Start sample scene</button><button class="secondary" id="visStop">Stop</button><button class="secondary" id="visCam">Enable webcam (optional)</button></div>
-<div id="visOut" aria-live="polite"><p class="note">Sample scene runs fully offline. Webcam is optional and frames never leave your device in this demo.</p></div></div></div>
-<div class="panel"><h3>Workflow</h3><div class="flow"><div class="stepbox"><b>1. Frames captured from camera or sample scene</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>2. Detector or pose model runs on device</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>3. Tracker keeps identities across frames</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>4. Gesture and event logic fires actions</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>5. Metrics stream shows FPS and latency</b></div></div><h3>Architecture</h3><div class="arch"><div class="node"><b>Capture</b><span class="note">Camera or canvas scene at target frame rate</span></div><div class="node"><b>Inference</b><span class="note">ONNX or WebGPU model in the browser</span></div><div class="node"><b>Tracking</b><span class="note">IoU matching and identity persistence</span></div><div class="node"><b>Events</b><span class="note">Gesture, zone and count rules with debounce</span></div><div class="node"><b>Telemetry</b><span class="note">FPS, latency and dropped frames</span></div></div><p class="note">Full architecture, contracts, failure modes and scaling analysis: <a href="https://github.com/manavshrivastavagit/live-demo-lab/blob/main/demos/realtime-vision-studio/architecture.md" target="_blank" rel="noopener">demos/realtime-vision-studio/architecture.md on GitHub</a> · Code: <a href="https://github.com/manavshrivastavagit/live-demo-lab/tree/main/demos/realtime-vision-studio" target="_blank" rel="noopener">demos/realtime-vision-studio</a></p></div>
+<p class="lede">Real computer vision on your real webcam, running entirely in this browser tab. Start the camera and switch between object detection, face detection, hand tracking with gestures, and full body pose tracking. Every box, landmark and label on screen comes from a live MediaPipe model looking at your actual frames. No simulation, no server, frames never leave your device.</p>
+<p class="note"><b>Personal Lab:</b> built personally by Manav to explore the latest AI technology hands-on. Distinct from the nine production enterprise solutions in the Enterprise Demos section. Camera access needs HTTPS or localhost and your permission. No webcam handy, upload an image or a video file and the same models run on it.</p>
+<div class="proof"><span class="pill"><b>Personal Lab</b></span><span class="pill">Real webcam inference</span><span class="pill">MediaPipe models on-device</span><span class="pill">GPU delegate with CPU fallback</span><span class="pill">Frames never uploaded</span></div>
+<div class="panel"><span class="tag">Live model inference, on-device</span>
+<div style="margin-top:14px"><div class="row">
+<div><label for="visMode">Mode, model loads on first use</label><select id="visMode">
+<option value="objects">Object detection, EfficientDet-Lite0, 80 COCO classes</option>
+<option value="face">Face detection, BlazeFace short range</option>
+<option value="hand">Hand tracking, 21 landmarks plus gestures</option>
+<option value="pose">Pose tracking, 33 body landmarks</option>
+</select></div>
+<div><label for="visDevice">Camera</label><select id="visDevice"><option value="">Default camera</option></select></div>
+<div><label for="visThresh">Confidence threshold <span id="visThreshVal">40%</span></label><input type="range" id="visThresh" min="10" max="90" value="40"></div>
+<div><label class="check"><input type="checkbox" id="visMirror" checked> Mirror preview</label></div>
+</div></div>
+<div class="stage" id="visStage">
+<div class="placeholder" id="visPlaceholder"><b>Camera is off.</b><br>Click Start Camera, allow permission, then point the camera at people, objects, your hand or your full body depending on the mode. Try a phone, a cup, a chair, a book, a laptop. Or upload an image or video below.</div>
+<video id="visVideo" autoplay muted playsinline style="display:none"></video>
+<img id="visImg" alt="Uploaded image for detection" style="display:none">
+<canvas id="visCanvas" width="1280" height="720" aria-label="Detection overlay"></canvas>
+</div>
+<div class="btns">
+<button id="visStart">Start Camera</button>
+<button class="secondary" id="visStop" disabled>Stop Camera</button>
+<button class="secondary" id="visSnap" disabled>Capture Snapshot</button>
+<button class="secondary" id="visRetry" style="display:none">Retry Model Load</button>
+</div>
+<div class="row">
+<div><label for="visFile">Or upload an image or video, same models, processed locally</label><input type="file" id="visFile" accept="image/*,video/*"></div>
+<div><label>Status</label><p class="note" id="visStatus" aria-live="polite">Idle. Pick a mode and start the camera. First run downloads the model, a few MB, then it is cached by your browser.</p></div>
+</div>
+<div class="statgrid">
+<div class="stat"><b id="stFps">0</b><span>frames per second</span></div>
+<div class="stat"><b id="stMs">0 ms</b><span>inference per frame</span></div>
+<div class="stat"><b id="stCount">0</b><span>detections now</span></div>
+<div class="stat"><b id="stFrames">0</b><span>frames processed</span></div>
+<div class="stat"><b id="stDelegate">-</b><span>compute delegate</span></div>
+</div>
+<div><label>Live detections</label><div class="chips" id="visLabels"><span class="note">Nothing yet. Detections appear here as the model sees them.</span></div></div>
+<div><label>Session summary</label><div id="visSession"><p class="note">Counts of everything seen this session will build up here.</p></div></div>
+<div id="visOut" aria-live="polite"></div>
+</div>
+<div class="panel"><h3>What is possible with a live webcam, try it here</h3>
+<div class="details">
+<div class="card"><h3>Object detection</h3><p>80 everyday classes from the COCO dataset: person, phone, laptop, cup, chair, book, bottle, dog, car and more, each with a box and confidence score, tracked frame to frame by the live label list.</p></div>
+<div class="card"><h3>Face detection</h3><p>Face boxes with six keypoints, eyes, nose, mouth and ears, the first stage of face unlock, attendance, attention and privacy blur pipelines. Detection only here, no identity recognition.</p></div>
+<div class="card"><h3>Hand tracking and gestures</h3><p>21 landmarks per hand, up to two hands. Gesture labels, open palm, fist, pointing, peace and thumbs up, are computed honestly from landmark geometry on this page.</p></div>
+<div class="card"><h3>Pose tracking</h3><p>33 body landmarks with skeleton overlay, the basis of fitness form checks, physiotherapy, ergonomics, retail analytics and safety monitoring. Step back so your full body is in frame.</p></div>
+<div class="card"><h3>Privacy by design</h3><p>Models run in your browser with WebAssembly and GPU acceleration. The only downloads are the model files themselves. No frame, image or video is uploaded anywhere.</p></div>
+<div class="card"><h3>Honest limits</h3><p>Small on-device models trade accuracy for speed. Low light, motion blur, tiny or occluded objects and unusual angles will miss. That tradeoff is exactly the production discussion.</p></div>
+</div></div>
+<div class="panel"><h3>Workflow</h3><div class="flow"><div class="stepbox"><b>1. Camera, image or video frames captured locally</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>2. Frame preprocessed to model input tensor</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>3. MediaPipe model inference on GPU or CPU</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>4. Postprocess, threshold, boxes and landmarks</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>5. Canvas overlay, labels, FPS and session stats</b></div></div><h3>Architecture</h3><div class="arch"><div class="node"><b>Capture</b><span class="note">getUserMedia webcam, uploaded image or video file</span></div><div class="node"><b>Runtime</b><span class="note">MediaPipe Tasks Vision, WebAssembly plus GPU delegate, CPU fallback</span></div><div class="node"><b>Models</b><span class="note">EfficientDet-Lite0, BlazeFace, Hand Landmarker, Pose Landmarker Lite, lazy loaded per mode</span></div><div class="node"><b>Postprocess</b><span class="note">Confidence threshold, gesture geometry from landmarks, label aggregation</span></div><div class="node"><b>Telemetry</b><span class="note">FPS, inference milliseconds, detection counts, session summary</span></div></div><p class="note">Full architecture, model details, contracts, failure modes and scaling analysis: <a href="https://github.com/manavshrivastavagit/live-demo-lab/blob/main/demos/realtime-vision-studio/architecture.md" target="_blank" rel="noopener">demos/realtime-vision-studio/architecture.md on GitHub</a> · Code: <a href="https://github.com/manavshrivastavagit/live-demo-lab/tree/main/demos/realtime-vision-studio" target="_blank" rel="noopener">demos/realtime-vision-studio</a></p></div>
 <div class="details">
 <div class="card"><h3>Why I built this</h3><p>To stay hands-on with the newest patterns in this area and to discuss real tradeoffs with evidence, not slides. Personal exploration, not a client system.</p></div>
-<div class="card"><h3>Edge cases</h3><ul><li>Low light and motion blur</li><li>Occlusion when objects cross</li><li>Camera permission denied, sample scene fallback</li></ul></div>
-<div class="card"><h3>Failure modes</h3><ul><li>Identity switch after occlusion, re-identification features</li><li>Frame drops on weak devices, adaptive resolution</li><li>False gesture triggers, temporal smoothing</li></ul></div>
+<div class="card"><h3>Edge cases</h3><ul><li>Low light and motion blur drop confidence</li><li>Occlusion when objects or people cross</li><li>Camera permission denied, upload image or video instead</li><li>Model download blocked by network, exact error shown with retry</li></ul></div>
+<div class="card"><h3>Failure modes</h3><ul><li>GPU delegate unavailable, automatic CPU fallback, lower FPS</li><li>Frame drops on weak devices, inference time shown live</li><li>False gesture triggers, landmark geometry limits stated</li></ul></div>
 <div class="card"><h3>Scaling path</h3><p>Edge first, send events not video. Cloud only for hard frames, model updates over the air with rollback.</p></div>
-<div class="card"><h3>Security and governance</h3><p>On-device inference, no frame upload by default, visible recording indicator, consent before camera starts.</p></div>
-<div class="card"><h3>Discuss with me</h3><ul><li>WebGPU versus WASM versus native edge</li><li>Tracking identity through occlusion</li><li>Privacy design for workplace vision</li></ul></div>
+<div class="card"><h3>Security and governance</h3><p>On-device inference, no frame upload, camera starts only on your click, stop button releases the device immediately.</p></div>
+<div class="card"><h3>Discuss with me</h3><ul><li>WebGPU versus WASM versus native edge</li><li>Model size, accuracy and latency tradeoffs</li><li>Privacy design for workplace vision</li></ul></div>
 </div></section>
 <div class="pager"><a href="../multimodal-document-intelligence/">← Previous: Multimodal Document Intelligence</a><a href="../../index.html#enterprise-demos">Enterprise Demos</a><a href="../rag-evaluation-lab/">Next: RAG Evaluation Lab →</a></div>
 </main>
-<footer><div class="foot"><span>Manav Shrivastava, Live Demo Lab, Personal Lab</span><span>Synthetic data only, runs in your browser</span><a href="../../index.html">All 16 demos</a><a href="https://github.com/manavshrivastavagit/live-demo-lab" target="_blank" rel="noopener">Code and architecture on GitHub</a></div></footer>
-<script src="app.js"></script>
+<footer><div class="foot"><span>Manav Shrivastava, Live Demo Lab, Personal Lab</span><span>Real on-device inference, frames never leave your browser</span><a href="../../index.html">All 16 demos</a><a href="https://github.com/manavshrivastavagit/live-demo-lab" target="_blank" rel="noopener">Code and architecture on GitHub</a></div></footer>
+<script type="module" src="app.js"></script>
 </body></html>

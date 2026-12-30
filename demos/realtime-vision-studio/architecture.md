@@ -1,21 +1,28 @@
 # Realtime Vision Studio, Architecture
 
-Personal Lab demo, synthetic data, browser-local execution. Production pattern below is the discussion architecture.
+Personal Lab demo, real on-device inference. The public page runs four MediaPipe models in the visitor browser on the visitor webcam, uploaded image or uploaded video. No simulation, no sample scene, no server inference, frames never leave the device. Production pattern below the pack marker is the discussion architecture for taking this to a deployed product.
 
-## Components
+## Real pipeline in this demo
 
 ```mermaid
-flowchart TD
-  N0["Capture: Camera or canvas scene at target frame rate"]
-  N1["Inference: ONNX or WebGPU model in the browser"]
-  N2["Tracking: IoU matching and identity persistence"]
-  N3["Events: Gesture, zone and count rules with debounce"]
-  N4["Telemetry: FPS, latency and dropped frames"]
-  N0 --> N1
-  N1 --> N2
-  N2 --> N3
-  N3 --> N4
+flowchart LR
+  CAM["Webcam getUserMedia, uploaded image or video"] --> PRE["Preprocess, resize and normalize to model tensor, MediaPipe runtime"]
+  PRE --> MODEL["MediaPipe model, GPU delegate, CPU fallback"]
+  MODEL --> POST["Postprocess, confidence threshold, boxes, landmarks, gesture geometry"]
+  POST --> OVERLAY["Canvas overlay aligned to video, live labels"]
+  POST --> STATS["FPS, inference ms, detection counts, session summary"]
 ```
+
+## Models, lazy loaded per mode
+
+| Mode | MediaPipe task | Model file | Size | Output contract |
+|---|---|---|---:|---|
+| Object detection | ObjectDetector | EfficientDet-Lite0 float16 | 7.3 MB | detections, boundingBox in pixels, categories with COCO label and score, max 20 |
+| Face detection | FaceDetector | BlazeFace short range float16 | 0.2 MB | detections, boundingBox, 6 normalized keypoints, score |
+| Hand tracking | HandLandmarker | Hand Landmarker float16 | 7.8 MB | landmarks 21 normalized points per hand, up to 2 hands, handedness and score |
+| Pose tracking | PoseLandmarker | Pose Landmarker Lite float16 | 5.8 MB | landmarks 33 normalized points with visibility, 1 pose |
+
+Runtime: `@mediapipe/tasks-vision` 0.10.14 ES module and WebAssembly fileset from jsDelivr CDN, model files from Google storage, both verified reachable. Running mode VIDEO for camera and uploaded video with monotonic timestamps, IMAGE for uploaded stills, switched with setOptions and restored after. Gesture labels are computed in page code from hand landmark geometry, finger extension by tip to wrist distance, and labelled as heuristic. Face mode is detection only, no embeddings, no identity.
 
 ## Sequence
 
@@ -23,54 +30,62 @@ flowchart TD
 sequenceDiagram
   participant U as User
   participant UI as Demo page
-  participant S as System
-  participant H as Human gate
-  U->>UI: Input or action
-  UI->>S: Validate and process
-  S-->>UI: Result with confidence or trace
-  UI->>H: Approval where irreversible
-  H-->>UI: Approve or reject
-  UI-->>U: Final result and audit entry
+  participant CAM as Camera or file
+  participant MP as MediaPipe runtime
+  U->>UI: Click Start Camera, pick mode
+  UI->>CAM: getUserMedia, permission prompt
+  CAM-->>UI: MediaStream, device list for selector
+  UI->>MP: Lazy load task, GPU delegate, CPU fallback on failure
+  loop Each new video frame
+    UI->>MP: detectForVideo frame and timestamp
+    MP-->>UI: Boxes, landmarks, scores
+    UI->>UI: Threshold filter, overlay draw, stats update
+  end
+  U->>UI: Stop Camera
+  UI->>CAM: Stop all tracks, release device
 ```
 
 ## Data flow and contracts
 
-1. Frames captured from camera or sample scene
-2. Detector or pose model runs on device
-3. Tracker keeps identities across frames
-4. Gesture and event logic fires actions
-5. Metrics stream shows FPS and latency
+1. Frames captured locally from webcam, uploaded image or uploaded video
+2. MediaPipe runtime preprocesses each frame to the model input tensor
+3. Inference on GPU delegate where available, CPU fallback, delegate shown on page
+4. Postprocess applies the visitor confidence threshold, draws boxes and skeletons, computes gesture from landmarks
+5. Telemetry is local only, FPS, inference milliseconds, live labels, session counts, snapshot download composited in browser
 
-Inputs are synthetic sample data from `data/sample.json`, mirrored in `app.js`. Outputs carry confidence, trace or decision fields so a reviewer can audit every result. No network calls, no API keys, no visitor data leaves the browser.
+Configuration lives in `data/sample.json` mirrored in `app.js`, model URLs, sizes and options. No API keys. Network use is model and runtime download only, cached by the browser after first load. Camera requires HTTPS or localhost and explicit user click, stop releases tracks immediately.
 
 ## Failure modes
 
-- Identity switch after occlusion, re-identification features
-- Frame drops on weak devices, adaptive resolution
-- False gesture triggers, temporal smoothing
+- Model or runtime CDN blocked, exact error shown with retry, nothing drawn, no fake detections
+- GPU delegate creation fails, automatic CPU fallback, delegate label updates, FPS drops honestly
+- Camera permission denied, busy or missing, named recovery steps, upload image or video runs the same models
+- Inference throws mid-stream, loop stops, error surfaced, camera can be restarted
+- Identity is not tracked across frames in this demo, labels are per-frame model output, production tracker design is in the pack below
 
 ## Edge cases
 
-- Low light and motion blur
-- Occlusion when objects cross
-- Camera permission denied, sample scene fallback
+- Low light, motion blur and small or occluded objects drop confidence below threshold
+- Mirror preview flips overlay coordinates in code so labels stay readable
+- Uploaded image switches task to IMAGE mode and back, stills and video share one model instance
+- Weak devices show real inference milliseconds, threshold and mode choice are the visitor levers
 
 ## Security and governance
 
-On-device inference, no frame upload by default, visible recording indicator, consent before camera starts.
+On-device inference, no frame upload, consent before camera starts, visible browser camera indicator, stop button releases the device. Face detection without recognition avoids biometric identity processing in this demo. Production consent, retention and workplace policy design is in the pack below.
 
 ## Cost and latency honesty
 
-Public demo cost is zero because logic runs in the browser. Production cost drivers are model calls, retrieval, storage and human review time, tracked per request in the observability pattern. Latency budgets are set per stage with graceful degradation.
+Public demo cost is zero, inference runs on the visitor device, hosting is static files plus model CDN downloads of 0.2 to 7.8 MB per mode on first use. Latency is measured live per frame on the page, not claimed. Production cost drivers are edge hardware or cloud GPU, event storage and human review, estimated in the pack below.
 
 ## Scaling 10x and 100x
 
-Edge first, send events not video. Cloud only for hard frames, model updates over the air with rollback. At 100x, partition by tenant, cache aggressively, move hot paths to smaller models or edge inference, and keep human review only where confidence or risk demands it.
+Edge first, send events not video. Cloud only for hard frames, model updates over the air with rollback. At 100x, partition by tenant and site, cache aggressively, move hot paths to smaller models or edge inference, and keep human review only where confidence or risk demands it.
 
 <!-- production-pack:start -->
 ## Production-grade architecture pack
 
-This section is the interview and client discussion pack for taking the demo to production. The public demo runs in the browser on synthetic data at zero hosting cost. Figures below are planning estimates in USD, not vendor quotes. Validate with current cloud pricing, committed-use discounts and real traffic before committing budget.
+This section is the interview and client discussion pack for taking the demo to production. The public demo runs real MediaPipe models in the browser on the visitor camera at zero hosting cost. Figures below are planning estimates in USD, not vendor quotes. Validate with current cloud pricing, committed-use discounts and real traffic before committing budget.
 
 ### Production reference architecture
 
@@ -147,7 +162,7 @@ Assumptions: volumes below are completed camera stream hours per month. Peak tra
 
 Indicative resources: Small runs 2 to 4 small container replicas, 1 to 2 vCPU and 2 to 4 GB RAM each, managed Postgres, Redis cache, object storage under 500 GB. Medium runs 6 to 16 replicas with autoscaling, read replica database, dedicated queue workers, 2 to 10 TB storage. Large runs multi-AZ fleets, partitioned data, regional caches, GPU workers where the demo needs them, and committed-use pricing. Bottleneck to watch first: edge GPU capacity and bandwidth if video leaves site.
 
-Free demo cost stays zero: static hosting on Vercel, GitHub Pages and Hugging Face Spaces, inference simulated or run in the visitor browser, synthetic data only.
+Free demo cost stays zero: static hosting on Vercel, GitHub Pages and Hugging Face Spaces, inference runs in the visitor browser on real camera frames that never leave the device.
 
 ### Scaling, reliability and performance
 

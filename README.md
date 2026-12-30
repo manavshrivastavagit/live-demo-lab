@@ -26,7 +26,7 @@ Built personally to explore the latest AI technology hands-on, distinct from the
 | Demo | Live link | Focus | Public demo honesty |
 |---|---|---|---|
 | Multimodal Document Intelligence | https://live-demo-lab.vercel.app/demos/multimodal-document-intelligence/ | Personal Lab, latest tech exploration | Browser interactive, synthetic data |
-| Realtime Vision Studio | https://live-demo-lab.vercel.app/demos/realtime-vision-studio/ | Personal Lab, latest tech exploration | Browser interactive, synthetic data |
+| Realtime Vision Studio | https://live-demo-lab.vercel.app/demos/realtime-vision-studio/ | Personal Lab, latest tech exploration | Real webcam MediaPipe inference on-device, object, face, hand, pose |
 | RAG Evaluation Lab | https://live-demo-lab.vercel.app/demos/rag-evaluation-lab/ | Personal Lab, latest tech exploration | Browser interactive, synthetic data |
 | MCP Tool Playground | https://live-demo-lab.vercel.app/demos/mcp-tool-playground/ | Personal Lab, latest tech exploration | Browser interactive, synthetic data |
 | Agent Browser Operator | https://live-demo-lab.vercel.app/demos/agent-browser-operator/ | Personal Lab, latest tech exploration | Browser interactive, synthetic data |
