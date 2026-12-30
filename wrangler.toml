@@ -1,0 +1,6 @@
+name = "live-demo-lab"
+compatibility_date = "2026-12-30"
+# Cloudflare Pages: wrangler pages deploy . --project-name live-demo-lab
+# Workers static assets alternative is documented in README hosting matrix.
+[assets]
+directory = "."

@@ -1,0 +1,11 @@
+// Fine-Tuning Playground, Personal Lab demo. Synthetic data, runs locally in the browser.
+const $=id=>document.getElementById(id);let added=0;
+$('ftAdd').addEventListener('click',()=>{if($('ftExample').value.trim().length<20){$('ftOut').innerHTML='<div class="nudge">Example too short. Quality beats quantity in fine-tuning data.</div>';return;}added++;$('ftRows').value=+$('ftRows').value+1;$('ftOut').innerHTML='<p class="note">Example added and format checked. Dataset now '+$('ftRows').value+' examples.</p>';});
+$('ftRun').addEventListener('click',()=>{const p=+$('ftModel').value,r=+$('ftRank').value,seq=+$('ftSeq').value,rows=+$('ftRows').value;
+const weights=p*0.55,adapter=p*r*0.004,optim=adapter*2,act=(seq/1024)*p*0.18,total=weights+adapter+optim+act;
+const gpu=total<8?'8 GB GPU':total<16?'16 GB GPU, T4 class':total<24?'24 GB GPU':'40 GB plus GPU or smaller config';
+const cv=$('ftCanvas'),ctx=cv.getContext('2d');ctx.fillStyle='#0b1426';ctx.fillRect(0,0,900,300);ctx.strokeStyle='#5eead4';ctx.lineWidth=3;ctx.beginPath();
+for(let i=0;i<=40;i++){const x=50+i*20,y=40+210*Math.exp(-i/11)+Math.sin(i)*4;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+ctx.fillStyle='#eef3ff';ctx.font='bold 16px system-ui';ctx.fillText('Training loss, simulated',50,30);ctx.fillText('steps',800,285);
+const before=42,after=Math.min(94,58+Math.round(Math.log10(rows)*9));
+$('ftOut').innerHTML='<div class="proof"><span class="pill">QLoRA weights <b>'+weights.toFixed(1)+' GB</b></span><span class="pill">Adapter plus optimizer <b>'+(adapter+optim).toFixed(2)+' GB</b></span><span class="pill">Activations <b>'+act.toFixed(1)+' GB</b></span><span class="pill">Total <b>'+total.toFixed(1)+' GB</b></span><span class="pill">Fits <b>'+gpu+'</b></span></div><div class="bar-row"><span>Before eval</span><div class="bar"><i style="width:'+before+'%"></i></div><span>'+before+'%</span></div><div class="bar-row"><span>After eval</span><div class="bar"><i style="width:'+after+'%"></i></div><span>'+after+'%</span></div><p class="note">Simulated training on '+rows+' examples. Export paths: merge adapter for serving, GGUF for local CPU, ONNX for browser. Real adapters and honest benchmarks: <a href="https://huggingface.co/manavshrivastava" target="_blank" rel="noopener">huggingface.co/manavshrivastava</a></p>';});

@@ -1,0 +1,13 @@
+{
+  "demo": "multimodal-document-intelligence",
+  "title": "Multimodal Document Intelligence",
+  "synthetic": true,
+  "workflow": [
+    "Document arrives as image, PDF or text",
+    "Layout and OCR extract blocks and tables",
+    "Vision language model maps fields to schema",
+    "Validation rules check totals, dates and tax",
+    "Low confidence fields go to human review"
+  ],
+  "note": "Sample data mirrored in app.js for zero-build reliability."
+}

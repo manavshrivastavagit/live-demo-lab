@@ -1,0 +1,13 @@
+{
+  "demo": "rag-evaluation-lab",
+  "title": "RAG Evaluation Lab",
+  "synthetic": true,
+  "workflow": [
+    "Documents chunked with overlap",
+    "Embeddings and keyword index built",
+    "Hybrid retrieval ranks candidate chunks",
+    "Reranker selects evidence",
+    "Answer generated with citations and scored"
+  ],
+  "note": "Sample data mirrored in app.js for zero-build reliability."
+}

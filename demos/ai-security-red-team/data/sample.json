@@ -1,0 +1,13 @@
+{
+  "demo": "ai-security-red-team",
+  "title": "AI Security Red Team Lab",
+  "synthetic": true,
+  "workflow": [
+    "Attack prompt submitted to sample assistant",
+    "Input guardrail scans for injection patterns",
+    "Policy engine decides block, redact or allow",
+    "Output guardrail checks leaks",
+    "Risk score and test matrix updated"
+  ],
+  "note": "Sample data mirrored in app.js for zero-build reliability."
+}

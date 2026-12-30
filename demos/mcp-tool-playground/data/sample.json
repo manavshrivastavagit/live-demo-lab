@@ -1,0 +1,13 @@
+{
+  "demo": "mcp-tool-playground",
+  "title": "MCP Tool Playground",
+  "synthetic": true,
+  "workflow": [
+    "Client connects and discovers tools",
+    "Model selects a tool and drafts arguments",
+    "Schema validation checks types and required fields",
+    "Permission gate approves write actions",
+    "Result returns and audit log records the call"
+  ],
+  "note": "Sample data mirrored in app.js for zero-build reliability."
+}

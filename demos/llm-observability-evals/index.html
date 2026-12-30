@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM Observability and Evals | Personal Lab, Live Demo Lab, Manav Shrivastava</title>
+<meta name="description" content="Prompt versions, traces, token cost, latency, regression diff and drift alerts. Personal Lab demo by Manav Shrivastava with workflow, architecture, edge cases and scaling discussion.">
+<link rel="stylesheet" href="../../assets/styles.css"></head><body>
+<header><div class="nav"><div class="brand"><a href="../../index.html" style="color:inherit;text-decoration:none">Manav Shrivastava <span>Live Demo Lab</span></a></div>
+<nav aria-label="Demos"><a href="../voice-trainer/">Realtime Voice Agent Trainer</a><a href="../live-copilot/">Live Call Copilot</a><a href="../semantic-layer/">Enterprise Semantic Layer</a><a href="../../index.html#personal-lab">Personal Lab</a></nav></div></header>
+<main class="wrap">
+<a class="backlink" href="../../index.html#personal-lab">← Back to Personal Lab</a>
+<section class="demo"><div class="kicker">Personal Lab demo 6 of 10</div><h2>LLM Observability and Evals</h2>
+<p class="lede">Run an evaluation set against two prompt versions. Compare traces, tokens, cost, latency and quality scores, see the regression diff, and set a drift alert threshold.</p>
+<p class="note"><b>Personal Lab:</b> built personally by Manav to explore the latest AI technology hands-on. Distinct from the nine production enterprise solutions in the Enterprise Demos section. Synthetic data only, runs in your browser, nothing you type or upload leaves this page.</p>
+<div class="proof"><span class="pill"><b>Personal Lab</b></span><span class="pill">Prompt version diff</span><span class="pill">Cost and latency traces</span><span class="pill">Drift alerts</span></div>
+<div class="panel"><span class="tag sim">Simulation with real calculations</span><div style="margin-top:14px"><div class="row"><div><label for="obsDrift">Drift alert below quality</label><input id="obsDrift" type="range" min="70" max="95" value="85"></div>
+<div><label>Threshold</label><p class="note" id="obsDriftV">Alert if quality under 85%</p></div></div>
+<div class="btns"><button id="obsRun">Run eval: prompt v1 versus v2</button></div>
+<div id="obsOut" aria-live="polite"></div></div></div>
+<div class="panel"><h3>Workflow</h3><div class="flow"><div class="stepbox"><b>1. Prompt version registered with change note</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>2. Eval dataset runs against both versions</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>3. Traces capture tokens, cost and latency</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>4. Scores compared with regression diff</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>5. Drift monitor alerts on quality drop</b></div></div><h3>Architecture</h3><div class="arch"><div class="node"><b>Prompt registry</b><span class="note">Versions, owners and rollout state</span></div><div class="node"><b>Trace store</b><span class="note">Inputs, outputs, tokens and timing</span></div><div class="node"><b>Eval runner</b><span class="note">Golden set, graders and thresholds</span></div><div class="node"><b>Analytics</b><span class="note">Cost, latency and quality by version</span></div><div class="node"><b>Alerting</b><span class="note">Drift and regression notifications</span></div></div><p class="note">Full architecture, contracts, failure modes and scaling analysis: <a href="https://github.com/manavshrivastavagit/live-demo-lab/blob/main/demos/llm-observability-evals/architecture.md" target="_blank" rel="noopener">demos/llm-observability-evals/architecture.md on GitHub</a> · Code: <a href="https://github.com/manavshrivastavagit/live-demo-lab/tree/main/demos/llm-observability-evals" target="_blank" rel="noopener">demos/llm-observability-evals</a></p></div>
+<div class="details">
+<div class="card"><h3>Why I built this</h3><p>To stay hands-on with the newest patterns in this area and to discuss real tradeoffs with evidence, not slides. Personal exploration, not a client system.</p></div>
+<div class="card"><h3>Edge cases</h3><ul><li>Grader disagrees with human labels</li><li>Eval set too easy, scores saturate</li><li>Traffic mix shifts, drift is real</li></ul></div>
+<div class="card"><h3>Failure modes</h3><ul><li>Silent quality drop after model update, canary evals</li><li>Cost spike from long outputs, token budgets</li><li>PII in traces, redaction before storage</li></ul></div>
+<div class="card"><h3>Scaling path</h3><p>Sample traces in production, full capture on errors, evals in CI, cost attribution per feature and tenant.</p></div>
+<div class="card"><h3>Security and governance</h3><p>Trace redaction, access control, retention limits, eval data treated as production data.</p></div>
+<div class="card"><h3>Discuss with me</h3><ul><li>Choosing graders that match human judgement</li><li>Regression gates in CI for prompts</li><li>Drift detection without false alarms</li></ul></div>
+</div></section>
+<div class="pager"><a href="../agent-browser-operator/">← Previous: Agent Browser Operator</a><a href="../../index.html#enterprise-demos">Enterprise Demos</a><a href="../fine-tuning-playground/">Next: Fine-Tuning Playground →</a></div>
+</main>
+<footer><div class="foot"><span>Manav Shrivastava, Live Demo Lab, Personal Lab</span><span>Synthetic data only, runs in your browser</span><a href="../../index.html">All 16 demos</a><a href="https://github.com/manavshrivastavagit/live-demo-lab" target="_blank" rel="noopener">Code and architecture on GitHub</a></div></footer>
+<script src="app.js"></script>
+</body></html>

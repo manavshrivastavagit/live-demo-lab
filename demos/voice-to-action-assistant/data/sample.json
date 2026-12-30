@@ -1,0 +1,13 @@
+{
+  "demo": "voice-to-action-assistant",
+  "title": "Voice-to-Action Assistant",
+  "synthetic": true,
+  "workflow": [
+    "Speech or text command received",
+    "Language detected, intent classified",
+    "Slots extracted: who, when, what",
+    "Action card prepared for confirmation",
+    "Confirmed action executes with audit entry"
+  ],
+  "note": "Sample data mirrored in app.js for zero-build reliability."
+}

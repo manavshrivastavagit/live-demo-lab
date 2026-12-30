@@ -1,0 +1,13 @@
+{
+  "demo": "llm-observability-evals",
+  "title": "LLM Observability and Evals",
+  "synthetic": true,
+  "workflow": [
+    "Prompt version registered with change note",
+    "Eval dataset runs against both versions",
+    "Traces capture tokens, cost and latency",
+    "Scores compared with regression diff",
+    "Drift monitor alerts on quality drop"
+  ],
+  "note": "Sample data mirrored in app.js for zero-build reliability."
+}

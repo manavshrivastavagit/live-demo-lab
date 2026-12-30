@@ -1,0 +1,14 @@
+// Realtime Vision Studio, Personal Lab demo. Synthetic data, runs locally in the browser.
+const $=id=>document.getElementById(id);const cv=$('visCanvas'),ctx=cv.getContext('2d');let raf=null,last=performance.now(),fps=0,t0=0;
+const objs=[{x:80,y:120,vx:2.2,vy:1.1,w:120,h:80,label:'person',id:1},{x:420,y:200,vx:-1.8,vy:1.4,w:150,h:90,label:'vehicle',id:2},{x:650,y:90,vx:-2.6,vy:0.8,w:90,h:90,label:'package',id:3}];
+function draw(ts){const dt=ts-last;last=ts;fps=Math.round(1000/Math.max(dt,1));const mode=$('visMode').value;
+ctx.fillStyle='#0b1426';ctx.fillRect(0,0,900,420);ctx.strokeStyle='#223354';for(let x=0;x<900;x+=60){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,420);ctx.stroke();}
+objs.forEach(o=>{o.x+=o.vx;o.y+=o.vy;if(o.x<10||o.x+o.w>890)o.vx*=-1;if(o.y<10||o.y+o.h>410)o.vy*=-1;});
+if(mode==='detect'){objs.forEach(o=>{ctx.strokeStyle='#5eead4';ctx.lineWidth=3;ctx.strokeRect(o.x,o.y,o.w,o.h);ctx.fillStyle='#5eead4';ctx.font='bold 16px system-ui';ctx.fillText(o.label+' #'+o.id+' '+(88+o.id*3)+'%',o.x,o.y-8);});}
+else if(mode==='pose'){const cx=450+Math.sin(ts/600)*60,cy=210;const pts=[[cx,cy-110],[cx-70,cy-40],[cx+70,cy-40],[cx-110,cy+40],[cx+110,cy+40],[cx,cy+30],[cx-60,cy+140],[cx+60,cy+140]];ctx.strokeStyle='#818cf8';ctx.lineWidth=4;[[0,1],[0,2],[1,3],[2,4],[0,5],[5,6],[5,7]].forEach(p=>{ctx.beginPath();ctx.moveTo(pts[p[0]][0],pts[p[0]][1]);ctx.lineTo(pts[p[1]][0],pts[p[1]][1]);ctx.stroke();});pts.forEach(p=>{ctx.fillStyle='#5eead4';ctx.beginPath();ctx.arc(p[0],p[1],7,0,7);ctx.fill();});ctx.fillStyle='#eef3ff';ctx.font='bold 18px system-ui';ctx.fillText('pose keypoints 8 · confidence 93%',30,40);}
+else{const g=['open palm','thumbs up','pointing','fist'][Math.floor(ts/1600)%4];ctx.fillStyle='#eef3ff';ctx.font='bold 34px system-ui';ctx.fillText('Gesture: '+g,300,200);ctx.strokeStyle='#fbbf24';ctx.lineWidth=3;ctx.strokeRect(280,150,360,90);ctx.font='16px system-ui';ctx.fillText('temporal smoothing over 12 frames',300,275);}
+$('visPerf').textContent='FPS '+fps+' · frame latency '+dt.toFixed(1)+' ms · objects '+(mode==='detect'?objs.length:1)+' · mode '+mode;
+raf=requestAnimationFrame(draw);}
+$('visStart').addEventListener('click',()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(draw);$('visOut').innerHTML='<p class="note">Running. Switch modes while it plays.</p>';}});
+$('visStop').addEventListener('click',()=>{cancelAnimationFrame(raf);raf=null;});
+$('visCam').addEventListener('click',async()=>{try{const s=await navigator.mediaDevices.getUserMedia({video:true});const v=$('visVideo');v.srcObject=s;v.style.display='block';$('visOut').innerHTML='<div class="nudge ok">Webcam on, local preview only. In production the same canvas overlay runs detection on these frames on-device.</div>';}catch(e){$('visOut').innerHTML='<div class="nudge">Camera unavailable or permission denied. Sample scene remains the fallback, exactly as production should behave.</div>';}});

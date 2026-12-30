@@ -1,0 +1,13 @@
+{
+  "demo": "agent-browser-operator",
+  "title": "Agent Browser Operator",
+  "synthetic": true,
+  "workflow": [
+    "Task and goal constraints received",
+    "Page snapshot captured from DOM",
+    "Planner chooses next action",
+    "Action executed and result observed",
+    "Submit waits for human approval"
+  ],
+  "note": "Sample data mirrored in app.js for zero-build reliability."
+}

@@ -1,0 +1,13 @@
+{
+  "demo": "fine-tuning-playground",
+  "title": "Fine-Tuning Playground",
+  "synthetic": true,
+  "workflow": [
+    "Dataset examples curated and deduplicated",
+    "Base model and adapter config chosen",
+    "Memory estimated before training starts",
+    "Training runs with loss and eval checkpoints",
+    "Adapter merged or exported to GGUF and ONNX"
+  ],
+  "note": "Sample data mirrored in app.js for zero-build reliability."
+}

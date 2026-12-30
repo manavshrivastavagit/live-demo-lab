@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Browser Operator | Personal Lab, Live Demo Lab, Manav Shrivastava</title>
+<meta name="description" content="Plan, act, observe loop on sample web pages with DOM snapshot and human approval. Personal Lab demo by Manav Shrivastava with workflow, architecture, edge cases and scaling discussion.">
+<link rel="stylesheet" href="../../assets/styles.css"></head><body>
+<header><div class="nav"><div class="brand"><a href="../../index.html" style="color:inherit;text-decoration:none">Manav Shrivastava <span>Live Demo Lab</span></a></div>
+<nav aria-label="Demos"><a href="../voice-trainer/">Realtime Voice Agent Trainer</a><a href="../live-copilot/">Live Call Copilot</a><a href="../semantic-layer/">Enterprise Semantic Layer</a><a href="../../index.html#personal-lab">Personal Lab</a></nav></div></header>
+<main class="wrap">
+<a class="backlink" href="../../index.html#personal-lab">← Back to Personal Lab</a>
+<section class="demo"><div class="kicker">Personal Lab demo 5 of 10</div><h2>Agent Browser Operator</h2>
+<p class="lede">Give the agent a task on a sample web app. Watch the plan, act, observe loop read the DOM snapshot, click and type, and stop for your approval before any submit action.</p>
+<p class="note"><b>Personal Lab:</b> built personally by Manav to explore the latest AI technology hands-on. Distinct from the nine production enterprise solutions in the Enterprise Demos section. Synthetic data only, runs in your browser, nothing you type or upload leaves this page.</p>
+<div class="proof"><span class="pill"><b>Personal Lab</b></span><span class="pill">Plan act observe loop</span><span class="pill">DOM snapshot</span><span class="pill">Approval before submit</span></div>
+<div class="panel"><span class="tag sim">Simulation, approval gated</span><div style="margin-top:14px"><label for="opTask">Task</label><select id="opTask"><option value="book">Book a demo slot on the sample site</option><option value="price">Find the Pro plan price</option><option value="ticket">Raise a support ticket</option></select>
+<div class="panel" style="margin:14px 0"><h3>Sample web app</h3><div id="opPage"><p><b>Acme Cloud</b></p><p class="note">Plans: Starter free · Pro INR 4,999/month · Enterprise custom</p><button class="secondary" type="button">Book demo</button> <button class="secondary" type="button">Support</button></div></div>
+<label><input id="opApprove" type="checkbox" style="width:auto"> I approve the final submit action</label>
+<div class="btns"><button id="opRun">Run agent</button><button class="secondary" id="opReset">Reset</button></div>
+<div id="opOut" aria-live="polite"></div></div></div>
+<div class="panel"><h3>Workflow</h3><div class="flow"><div class="stepbox"><b>1. Task and goal constraints received</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>2. Page snapshot captured from DOM</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>3. Planner chooses next action</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>4. Action executed and result observed</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>5. Submit waits for human approval</b></div></div><h3>Architecture</h3><div class="arch"><div class="node"><b>Planner</b><span class="note">Goal decomposition and next action choice</span></div><div class="node"><b>Snapshot</b><span class="note">Accessibility tree and DOM summary</span></div><div class="node"><b>Actor</b><span class="note">Click, type, scroll with element refs</span></div><div class="node"><b>Verifier</b><span class="note">Goal checks after every action</span></div><div class="node"><b>Approval gate</b><span class="note">Human confirms submit and payment steps</span></div></div><p class="note">Full architecture, contracts, failure modes and scaling analysis: <a href="https://github.com/manavshrivastavagit/live-demo-lab/blob/main/demos/agent-browser-operator/architecture.md" target="_blank" rel="noopener">demos/agent-browser-operator/architecture.md on GitHub</a> · Code: <a href="https://github.com/manavshrivastavagit/live-demo-lab/tree/main/demos/agent-browser-operator" target="_blank" rel="noopener">demos/agent-browser-operator</a></p></div>
+<div class="details">
+<div class="card"><h3>Why I built this</h3><p>To stay hands-on with the newest patterns in this area and to discuss real tradeoffs with evidence, not slides. Personal exploration, not a client system.</p></div>
+<div class="card"><h3>Edge cases</h3><ul><li>Page layout changes mid-task</li><li>Modal or cookie banner blocks action</li><li>Ambiguous button labels</li></ul></div>
+<div class="card"><h3>Failure modes</h3><ul><li>Agent loops on same action, step budget and detection</li><li>Wrong element clicked, verifier rolls back</li><li>Prompt injection in page text, treat page as data</li></ul></div>
+<div class="card"><h3>Scaling path</h3><p>Parallel sessions in isolated browsers, replayable traces, action cache for stable flows, cost per task tracked.</p></div>
+<div class="card"><h3>Security and governance</h3><p>Sandboxed browser, domain allowlist, no credential typing by agent, approval for irreversible actions.</p></div>
+<div class="card"><h3>Discuss with me</h3><ul><li>DOM snapshot versus screenshot grounding</li><li>When browser agents beat APIs</li><li>Guardrails for irreversible actions</li></ul></div>
+</div></section>
+<div class="pager"><a href="../mcp-tool-playground/">← Previous: MCP Tool Playground</a><a href="../../index.html#enterprise-demos">Enterprise Demos</a><a href="../llm-observability-evals/">Next: LLM Observability and Evals →</a></div>
+</main>
+<footer><div class="foot"><span>Manav Shrivastava, Live Demo Lab, Personal Lab</span><span>Synthetic data only, runs in your browser</span><a href="../../index.html">All 16 demos</a><a href="https://github.com/manavshrivastavagit/live-demo-lab" target="_blank" rel="noopener">Code and architecture on GitHub</a></div></footer>
+<script src="app.js"></script>
+</body></html>

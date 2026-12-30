@@ -1,0 +1,13 @@
+{
+  "demo": "edge-ai-optimizer",
+  "title": "Edge AI Optimizer",
+  "synthetic": true,
+  "workflow": [
+    "Base model profile selected",
+    "Quantization level chosen",
+    "Pruning and distillation applied",
+    "Device constraints checked",
+    "Export target recommended with tradeoffs"
+  ],
+  "note": "Sample data mirrored in app.js for zero-build reliability."
+}

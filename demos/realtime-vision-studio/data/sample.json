@@ -1,0 +1,13 @@
+{
+  "demo": "realtime-vision-studio",
+  "title": "Realtime Vision Studio",
+  "synthetic": true,
+  "workflow": [
+    "Frames captured from camera or sample scene",
+    "Detector or pose model runs on device",
+    "Tracker keeps identities across frames",
+    "Gesture and event logic fires actions",
+    "Metrics stream shows FPS and latency"
+  ],
+  "note": "Sample data mirrored in app.js for zero-build reliability."
+}

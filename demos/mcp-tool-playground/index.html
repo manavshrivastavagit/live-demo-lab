@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP Tool Playground | Personal Lab, Live Demo Lab, Manav Shrivastava</title>
+<meta name="description" content="Tool discovery, schema validation, permission guardrails and audit log for MCP servers. Personal Lab demo by Manav Shrivastava with workflow, architecture, edge cases and scaling discussion.">
+<link rel="stylesheet" href="../../assets/styles.css"></head><body>
+<header><div class="nav"><div class="brand"><a href="../../index.html" style="color:inherit;text-decoration:none">Manav Shrivastava <span>Live Demo Lab</span></a></div>
+<nav aria-label="Demos"><a href="../voice-trainer/">Realtime Voice Agent Trainer</a><a href="../live-copilot/">Live Call Copilot</a><a href="../semantic-layer/">Enterprise Semantic Layer</a><a href="../../index.html#personal-lab">Personal Lab</a></nav></div></header>
+<main class="wrap">
+<a class="backlink" href="../../index.html#personal-lab">← Back to Personal Lab</a>
+<section class="demo"><div class="kicker">Personal Lab demo 4 of 10</div><h2>MCP Tool Playground</h2>
+<p class="lede">Discover sample MCP tools, edit tool arguments as JSON, validate them against the schema, and run calls to CRM, calendar and ticket tools. Write actions need permission, and every call lands in the audit log.</p>
+<p class="note"><b>Personal Lab:</b> built personally by Manav to explore the latest AI technology hands-on. Distinct from the nine production enterprise solutions in the Enterprise Demos section. Synthetic data only, runs in your browser, nothing you type or upload leaves this page.</p>
+<div class="proof"><span class="pill"><b>Personal Lab</b></span><span class="pill">Tool discovery</span><span class="pill">Schema validation</span><span class="pill">Audit log</span></div>
+<div class="panel"><span class="tag sim">Simulation with schema validation</span><div style="margin-top:14px"><div class="row"><div><label for="mcpTool">Discovered tool</label><select id="mcpTool"><option value="crm.lookup">crm.lookup (read)</option><option value="calendar.create">calendar.create (write)</option><option value="ticket.update">ticket.update (write)</option></select></div>
+<div><label><input id="mcpPerm" type="checkbox" style="width:auto"> Approve write permission</label><p class="note">Read tools run freely. Write tools need this gate.</p></div></div>
+<label for="mcpArgs" style="margin-top:12px">Arguments JSON</label><textarea id="mcpArgs" rows="5"></textarea>
+<div class="btns"><button id="mcpRun">Validate and call tool</button><button class="secondary" id="mcpBreak">Break the schema</button></div>
+<div id="mcpOut" aria-live="polite"></div><h3>Audit log</h3><div id="mcpAudit"><p class="note">No calls yet.</p></div></div></div>
+<div class="panel"><h3>Workflow</h3><div class="flow"><div class="stepbox"><b>1. Client connects and discovers tools</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>2. Model selects a tool and drafts arguments</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>3. Schema validation checks types and required fields</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>4. Permission gate approves write actions</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>5. Result returns and audit log records the call</b></div></div><h3>Architecture</h3><div class="arch"><div class="node"><b>MCP client</b><span class="note">Discovery, session and capability negotiation</span></div><div class="node"><b>Tool registry</b><span class="note">Names, schemas, scopes and versions</span></div><div class="node"><b>Validator</b><span class="note">JSON schema and policy checks</span></div><div class="node"><b>Tool servers</b><span class="note">CRM, calendar and ticket sample tools</span></div><div class="node"><b>Audit</b><span class="note">Who, what, arguments hash, result and latency</span></div></div><p class="note">Full architecture, contracts, failure modes and scaling analysis: <a href="https://github.com/manavshrivastavagit/live-demo-lab/blob/main/demos/mcp-tool-playground/architecture.md" target="_blank" rel="noopener">demos/mcp-tool-playground/architecture.md on GitHub</a> · Code: <a href="https://github.com/manavshrivastavagit/live-demo-lab/tree/main/demos/mcp-tool-playground" target="_blank" rel="noopener">demos/mcp-tool-playground</a></p></div>
+<div class="details">
+<div class="card"><h3>Why I built this</h3><p>To stay hands-on with the newest patterns in this area and to discuss real tradeoffs with evidence, not slides. Personal exploration, not a client system.</p></div>
+<div class="card"><h3>Edge cases</h3><ul><li>Tool returns partial data</li><li>Schema changes between versions</li><li>Model invents an argument field</li></ul></div>
+<div class="card"><h3>Failure modes</h3><ul><li>Over-permissioned tool, least privilege scopes</li><li>Silent write without approval, permission gate</li><li>Timeout mid-call, idempotency keys</li></ul></div>
+<div class="card"><h3>Scaling path</h3><p>Stateless tool servers, per-tenant credentials, rate limits per tool, contract tests on schema change.</p></div>
+<div class="card"><h3>Security and governance</h3><p>Scoped tokens, approval for writes, argument redaction in logs, allowlisted servers only.</p></div>
+<div class="card"><h3>Discuss with me</h3><ul><li>MCP versus direct API integration</li><li>Tool permission design for agents</li><li>Versioning tools without breaking clients</li></ul></div>
+</div></section>
+<div class="pager"><a href="../rag-evaluation-lab/">← Previous: RAG Evaluation Lab</a><a href="../../index.html#enterprise-demos">Enterprise Demos</a><a href="../agent-browser-operator/">Next: Agent Browser Operator →</a></div>
+</main>
+<footer><div class="foot"><span>Manav Shrivastava, Live Demo Lab, Personal Lab</span><span>Synthetic data only, runs in your browser</span><a href="../../index.html">All 16 demos</a><a href="https://github.com/manavshrivastavagit/live-demo-lab" target="_blank" rel="noopener">Code and architecture on GitHub</a></div></footer>
+<script src="app.js"></script>
+</body></html>

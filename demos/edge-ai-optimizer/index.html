@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edge AI Optimizer | Personal Lab, Live Demo Lab, Manav Shrivastava</title>
+<meta name="description" content="Quantization, pruning and distillation tradeoffs for phone, laptop and edge devices. Personal Lab demo by Manav Shrivastava with workflow, architecture, edge cases and scaling discussion.">
+<link rel="stylesheet" href="../../assets/styles.css"></head><body>
+<header><div class="nav"><div class="brand"><a href="../../index.html" style="color:inherit;text-decoration:none">Manav Shrivastava <span>Live Demo Lab</span></a></div>
+<nav aria-label="Demos"><a href="../voice-trainer/">Realtime Voice Agent Trainer</a><a href="../live-copilot/">Live Call Copilot</a><a href="../semantic-layer/">Enterprise Semantic Layer</a><a href="../../index.html#personal-lab">Personal Lab</a></nav></div></header>
+<main class="wrap">
+<a class="backlink" href="../../index.html#personal-lab">← Back to Personal Lab</a>
+<section class="demo"><div class="kicker">Personal Lab demo 10 of 10</div><h2>Edge AI Optimizer</h2>
+<p class="lede">Pick a model and target device, then tune quantization, pruning and distillation. Size, latency and accuracy tradeoffs update together, with a deployment recommendation for ONNX or WebGPU.</p>
+<p class="note"><b>Personal Lab:</b> built personally by Manav to explore the latest AI technology hands-on. Distinct from the nine production enterprise solutions in the Enterprise Demos section. Synthetic data only, runs in your browser, nothing you type or upload leaves this page.</p>
+<div class="proof"><span class="pill"><b>Personal Lab</b></span><span class="pill">Quantization simulator</span><span class="pill">Device picker</span><span class="pill">ONNX and WebGPU</span></div>
+<div class="panel"><span class="tag sim">Illustrative model, labelled</span><div style="margin-top:14px"><div class="row"><div><label for="edgeModel">Base model</label><select id="edgeModel"><option value="0.5">0.5B parameters</option><option value="3">3B parameters</option><option value="7" selected>7B parameters</option></select></div>
+<div><label for="edgeQuant">Quantization</label><select id="edgeQuant"><option value="16">FP16</option><option value="8" selected>INT8</option><option value="4">INT4</option></select></div>
+<div><label for="edgeDevice">Target device</label><select id="edgeDevice"><option value="phone">Phone, 8 GB RAM</option><option value="laptop" selected>Laptop, 16 GB RAM</option><option value="edge">Edge box, 4 GB RAM</option></select></div></div>
+<div class="row" style="margin-top:12px"><div><label for="edgePrune">Pruning: <span id="edgePruneV">20</span>%</label><input id="edgePrune" type="range" min="0" max="60" value="20"></div>
+<div><label for="edgeDistill">Distillation strength: <span id="edgeDistillV">50</span>%</label><input id="edgeDistill" type="range" min="0" max="100" value="50"></div></div>
+<div class="btns"><button id="edgeRun">Optimize for device</button></div>
+<div id="edgeOut" aria-live="polite"></div></div></div>
+<div class="panel"><h3>Workflow</h3><div class="flow"><div class="stepbox"><b>1. Base model profile selected</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>2. Quantization level chosen</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>3. Pruning and distillation applied</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>4. Device constraints checked</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>5. Export target recommended with tradeoffs</b></div></div><h3>Architecture</h3><div class="arch"><div class="node"><b>Model profile</b><span class="note">Parameters, precision and operator mix</span></div><div class="node"><b>Optimizer</b><span class="note">Quantize, prune and distill passes</span></div><div class="node"><b>Device model</b><span class="note">Memory, compute and thermal limits</span></div><div class="node"><b>Benchmark</b><span class="note">Size, latency and accuracy estimates</span></div><div class="node"><b>Export</b><span class="note">ONNX, GGUF or WebGPU bundle</span></div></div><p class="note">Full architecture, contracts, failure modes and scaling analysis: <a href="https://github.com/manavshrivastavagit/live-demo-lab/blob/main/demos/edge-ai-optimizer/architecture.md" target="_blank" rel="noopener">demos/edge-ai-optimizer/architecture.md on GitHub</a> · Code: <a href="https://github.com/manavshrivastavagit/live-demo-lab/tree/main/demos/edge-ai-optimizer" target="_blank" rel="noopener">demos/edge-ai-optimizer</a></p></div>
+<div class="details">
+<div class="card"><h3>Why I built this</h3><p>To stay hands-on with the newest patterns in this area and to discuss real tradeoffs with evidence, not slides. Personal exploration, not a client system.</p></div>
+<div class="card"><h3>Edge cases</h3><ul><li>Operator not supported on device runtime</li><li>Accuracy cliff below 4-bit for some layers</li><li>Thermal throttling on sustained load</li></ul></div>
+<div class="card"><h3>Failure modes</h3><ul><li>Smaller but slower due to dequant overhead</li><li>Calibration data mismatch hurts accuracy</li><li>Memory fits but peak activations do not</li></ul></div>
+<div class="card"><h3>Scaling path</h3><p>Per-device model variants from one pipeline, over-the-air updates, telemetry on real latency and crashes.</p></div>
+<div class="card"><h3>Security and governance</h3><p>Signed model bundles, on-device data stays local, rollback on failed update.</p></div>
+<div class="card"><h3>Discuss with me</h3><ul><li>INT8 versus INT4 quality cliffs</li><li>Distillation data design</li><li>WebGPU readiness for production</li></ul></div>
+</div></section>
+<div class="pager"><a href="../ai-security-red-team/">← Previous: AI Security Red Team Lab</a><a href="../../index.html#enterprise-demos">Enterprise Demos</a><a href="../../index.html#enterprise-demos">Enterprise Demos →</a></div>
+</main>
+<footer><div class="foot"><span>Manav Shrivastava, Live Demo Lab, Personal Lab</span><span>Synthetic data only, runs in your browser</span><a href="../../index.html">All 16 demos</a><a href="https://github.com/manavshrivastavagit/live-demo-lab" target="_blank" rel="noopener">Code and architecture on GitHub</a></div></footer>
+<script src="app.js"></script>
+</body></html>
