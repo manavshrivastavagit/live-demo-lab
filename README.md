@@ -1,6 +1,6 @@
 # Live Demo Lab
 
-Sixteen live AI demos, six enterprise plus ten Personal Lab, by **Manav Shrivastava**, AI Solution Architect. Try each demo, then read the architecture and bring hard questions on edge cases, scalability, cost and governance.
+Seventeen live AI demos, six enterprise plus eleven Personal Lab, by **Manav Shrivastava**, AI Solution Architect. Try each demo, then read the architecture and bring hard questions on edge cases, scalability, cost and governance.
 
 Live site: https://live-demo-lab.vercel.app
 Profile: https://manavshrivastavagit.github.io
@@ -35,6 +35,7 @@ Built personally to explore the latest AI technology hands-on, distinct from the
 | Voice-to-Action Assistant | https://live-demo-lab.vercel.app/demos/voice-to-action-assistant/ | Personal Lab, latest tech exploration | Browser interactive, synthetic data |
 | AI Security Red Team Lab | https://live-demo-lab.vercel.app/demos/ai-security-red-team/ | Personal Lab, latest tech exploration | Browser interactive, synthetic data |
 | Edge AI Optimizer | https://live-demo-lab.vercel.app/demos/edge-ai-optimizer/ | Personal Lab, latest tech exploration | Browser interactive, synthetic data |
+| Virtual Cloth Try-On | https://live-demo-lab.vercel.app/demos/virtual-cloth-tryon/ | Personal Lab, latest tech exploration | Real webcam pose landmarks, garment mesh warp on-device |
 
 Real models and Space: https://huggingface.co/manavshrivastava and https://huggingface.co/spaces/manavshrivastava/ticket-triage
 
@@ -43,7 +44,7 @@ Real models and Space: https://huggingface.co/manavshrivastava and https://huggi
 ```mermaid
 flowchart TD
   Visitor --> StaticSite[Static site, Vercel or GitHub Pages]
-  StaticSite --> Demos[16 in-browser demos, synthetic data]
+  StaticSite --> Demos[17 in-browser demos]
   Demos --> HF[Hugging Face models and Spaces]
   StaticSite --> Repo[This repo, code and architecture docs]
   Repo --> Discussion[Client discussion: architecture, edge cases, scale, cost, governance]
@@ -78,7 +79,7 @@ Ticket triage ladder measured results: TF-IDF 0.938 accuracy, DistilBERT v2 0.91
 
 ```text
 live-demo-lab/
-  index.html                 landing page, 6 enterprise plus 10 Personal Lab cards
+  index.html                 landing page, 6 enterprise plus 11 Personal Lab cards
   assets/styles.css          shared design system
   demos/
     voice-trainer/           index.html, app.js, README.md, architecture.md, data/
@@ -140,7 +141,7 @@ Primary live host is Vercel. Mirrors and configs below are honest about status, 
 
 | Service | Best fit | Free catch | Status |
 |---|---|---|---|
-| Vercel Hobby | All 16 demos, static plus serverless | Personal non-commercial, function limits | Live https://live-demo-lab.vercel.app |
+| Vercel Hobby | All 17 demos, static plus serverless | Personal non-commercial, function limits | Live https://live-demo-lab.vercel.app |
 | GitHub Pages | Static mirror of full lab | Public repo, bandwidth fair use | gh-pages branch ready, enable Pages in repo Settings, Pages, branch gh-pages to go live at manavshrivastavagit.github.io/live-demo-lab/ |
 | Hugging Face Spaces static | Model and browser inference demos | Static free, Gradio or Docker may need PRO | Live https://huggingface.co/spaces/manavshrivastava/live-demo-lab |
 | Cloudflare Pages and Workers | Static mirror, edge guardrails, MCP tools | Workers request and CPU limits | Config ready wrangler.toml, account connect needed |
@@ -162,4 +163,4 @@ MIT, see LICENSE. Production figures are Manav Shrivastava confirmed delivery re
 
 ## Production architecture and costs
 
-[docs/production-architecture.md](docs/production-architecture.md) covers the flagship multi-cloud platform, shared services and small-tier monthly and yearly cost summary for all 16 demos. Each demo folder `architecture.md` includes production reference architecture, AWS, Azure and GCP mapping, resource sizing, cost tiers, scaling, security, observability and interview discussion topics.
+[docs/production-architecture.md](docs/production-architecture.md) covers the flagship multi-cloud platform, shared services and small-tier monthly and yearly cost summary for the first 16 demos. Each demo folder `architecture.md` includes production reference architecture, AWS, Azure and GCP mapping, resource sizing, cost tiers, scaling, security, observability and interview discussion topics.

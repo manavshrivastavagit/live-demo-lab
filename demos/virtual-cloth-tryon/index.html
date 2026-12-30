@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Cloth Try-On | Personal Lab, Live Demo Lab, Manav Shrivastava</title>
+<meta name="description" content="Realtime virtual cloth try-on in the browser: MediaPipe pose landmarks track your torso and a garment is warped onto your body live from the webcam. Upload your own cloth image. Personal Lab demo by Manav Shrivastava.">
+<link rel="stylesheet" href="../../assets/styles.css">
+<style>
+.stage{position:relative;width:100%;background:#060c18;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:240px}
+.stage video,.stage img{display:block;width:100%;height:auto}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;border-radius:0;pointer-events:none}
+.stage .placeholder{padding:56px 22px;text-align:center;color:var(--muted)}
+.mirror{transform:scaleX(-1)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.statgrid .stat{padding:12px}.statgrid .stat b{font-size:1.25rem}
+label.check{display:flex;gap:8px;align-items:center;color:var(--text);font-size:.95rem;margin-top:26px}
+input[type=file]{padding:9px 12px}
+.garments{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.garments button[aria-pressed=true]{outline:3px solid var(--accent2)}
+</style></head><body>
+<header><div class="nav"><div class="brand"><a href="../../index.html" style="color:inherit;text-decoration:none">Manav Shrivastava <span>Live Demo Lab</span></a></div>
+<nav aria-label="Demos"><a href="../realtime-vision-studio/">Realtime Vision Studio</a><a href="../voice-trainer/">Realtime Voice Agent Trainer</a><a href="../semantic-layer/">Enterprise Semantic Layer</a><a href="../../index.html#personal-lab">Personal Lab</a></nav></div></header>
+<main class="wrap">
+<a class="backlink" href="../../index.html#personal-lab">← Back to Personal Lab</a>
+<section class="demo"><div class="kicker">Personal Lab demo 11 of 11</div><h2>Virtual Cloth Try-On</h2>
+<p class="lede">Stand in front of your webcam and try clothes on live. A real MediaPipe pose model tracks your shoulders and hips every frame, and the garment is warped onto your torso in realtime as you move, turn and step closer. Pick a built-in garment or upload your own shirt image. Everything runs in this browser tab, frames never leave your device.</p>
+<p class="note"><b>Honest label:</b> this is realtime 2D garment overlay using pose landmarks and mesh warping, the same family of technique behind webcam fitting rooms. It is not diffusion virtual try-on, which generates photorealistic fabric, folds and lighting on a server GPU. The production architecture for that, IDM-VTON style, is in the architecture doc linked below. <b>Personal Lab:</b> built personally by Manav, distinct from the nine production enterprise solutions.</p>
+<div class="proof"><span class="pill"><b>Personal Lab</b></span><span class="pill">Real pose landmarks</span><span class="pill">Garment mesh warping</span><span class="pill">Upload your own cloth</span><span class="pill">On-device privacy</span></div>
+<div class="panel"><span class="tag">Live pose inference, on-device</span>
+<div style="margin-top:14px"><label>Built-in garments, rendered in page</label>
+<div class="garments" id="garmentBtns">
+<button data-garment="tee-teal" aria-pressed="true">Teal Tee</button>
+<button data-garment="shirt-stripe" aria-pressed="false">Striped Shirt</button>
+<button data-garment="hoodie" aria-pressed="false">Indigo Hoodie</button>
+<button data-garment="blazer" aria-pressed="false">Charcoal Blazer</button>
+<button data-garment="kurta" aria-pressed="false">Maroon Kurta</button>
+</div>
+<div class="row">
+<div><label for="clothFile">Or upload your cloth image, shirt on plain background works best</label><input type="file" id="clothFile" accept="image/*"></div>
+<div><label for="photoFile">No webcam, upload your photo instead</label><input type="file" id="photoFile" accept="image/*"></div>
+</div>
+<div class="row">
+<div><label for="fitScale">Garment scale <span id="fitScaleVal">100%</span></label><input type="range" id="fitScale" min="70" max="150" value="100"></div>
+<div><label for="fitOffset">Vertical offset <span id="fitOffsetVal">0</span></label><input type="range" id="fitOffset" min="-30" max="30" value="0"></div>
+<div><label for="fitOpacity">Opacity <span id="fitOpacityVal">96%</span></label><input type="range" id="fitOpacity" min="30" max="100" value="96"></div>
+<div><label class="check"><input type="checkbox" id="fitMirror" checked> Mirror preview</label></div>
+</div>
+<div class="row">
+<div><label for="keyTol">Background removal tolerance <span id="keyTolVal">32</span></label><input type="range" id="keyTol" min="0" max="120" value="32"></div>
+<div><label for="keyFeather">Edge feather <span id="keyFeatherVal">18</span></label><input type="range" id="keyFeather" min="0" max="60" value="18"></div>
+<div><label class="check"><input type="checkbox" id="showPose"> Show pose landmarks</label></div>
+</div></div>
+<div class="stage" id="fitStage">
+<div class="placeholder" id="fitPlaceholder"><b>Camera is off.</b><br>Click Start Camera, allow permission, and step back so your shoulders and hips are visible. The garment follows your torso as you move. Or upload your photo above.</div>
+<video id="fitVideo" autoplay muted playsinline style="display:none"></video>
+<img id="fitImg" alt="Uploaded photo for try-on" style="display:none">
+<canvas id="fitCanvas" width="1280" height="720" aria-label="Garment overlay"></canvas>
+</div>
+<div class="btns">
+<button id="fitStart">Start Camera</button>
+<button class="secondary" id="fitStop" disabled>Stop Camera</button>
+<button class="secondary" id="fitSnap" disabled>Capture Snapshot</button>
+<button class="secondary" id="fitRetry" style="display:none">Retry Model Load</button>
+</div>
+<div><label>Status</label><p class="note" id="fitStatus" aria-live="polite">Idle. Pick a garment and start the camera. First run downloads the pose model, 5.8 MB, then it is cached by your browser.</p></div>
+<div class="statgrid">
+<div class="stat"><b id="stFps">0</b><span>frames per second</span></div>
+<div class="stat"><b id="stMs">0 ms</b><span>inference per frame</span></div>
+<div class="stat"><b id="stConf">-</b><span>torso pose confidence</span></div>
+<div class="stat"><b id="stFrames">0</b><span>frames processed</span></div>
+<div class="stat"><b id="stDelegate">-</b><span>compute delegate</span></div>
+</div>
+<div id="fitOut" aria-live="polite"></div>
+</div>
+<div class="panel"><h3>How the fitting works</h3>
+<div class="details">
+<div class="card"><h3>Pose landmarks</h3><p>MediaPipe Pose Landmarker Lite finds 33 body points per frame. Shoulders, points 11 and 12, and hips, points 23 and 24, define your torso quadrilateral, smoothed across frames to stop jitter.</p></div>
+<div class="card"><h3>Garment warping</h3><p>The garment image is split into an 8 by 8 mesh. Each cell is affine warped onto the torso quad, so the cloth stretches, rotates and scales with your body instead of floating as a flat sticker.</p></div>
+<div class="card"><h3>Background removal</h3><p>Uploaded cloth keeps its alpha channel when present. Otherwise the corner colour is keyed out with tolerance and feather controls, the classic chroma key approach, tuned live with sliders.</p></div>
+<div class="card"><h3>What it cannot do</h3><p>No fabric physics, no wrinkle synthesis, no occlusion handling when arms cross the torso, no size recommendation. Diffusion try-on solves those on GPU servers, at cost and latency this page avoids.</p></div>
+<div class="card"><h3>Privacy by design</h3><p>Pose inference and warping run in your browser. Your camera frames, photo and cloth image are never uploaded. Snapshot is composited and downloaded locally.</p></div>
+<div class="card"><h3>Retail production path</h3><p>Catalogue garment segmentation, size and fit prediction, diffusion try-on for product pages, realtime overlay for mirrors and live shopping. Full design and costs in the architecture doc.</p></div>
+</div></div>
+<div class="panel"><h3>Workflow</h3><div class="flow"><div class="stepbox"><b>1. Camera or photo frames captured locally</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>2. Pose model finds torso landmarks</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>3. Garment background removed, alpha mask ready</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>4. Mesh warp garment onto torso quad</b></div><span class="arrow" aria-hidden="true">→</span><div class="stepbox"><b>5. Overlay, FPS, confidence, snapshot</b></div></div><h3>Architecture</h3><div class="arch"><div class="node"><b>Capture</b><span class="note">getUserMedia webcam or uploaded photo</span></div><div class="node"><b>Pose</b><span class="note">MediaPipe Pose Landmarker Lite, GPU delegate, CPU fallback</span></div><div class="node"><b>Garment prep</b><span class="note">Built-in rendered garments, upload alpha or chroma key with feather</span></div><div class="node"><b>Warp</b><span class="note">8 by 8 triangle mesh, bilinear torso mapping, landmark smoothing</span></div><div class="node"><b>Telemetry</b><span class="note">FPS, inference ms, torso confidence, snapshot</span></div></div><p class="note">Full architecture including diffusion VTON production design: <a href="https://github.com/manavshrivastavagit/live-demo-lab/blob/main/demos/virtual-cloth-tryon/architecture.md" target="_blank" rel="noopener">demos/virtual-cloth-tryon/architecture.md on GitHub</a> · Code: <a href="https://github.com/manavshrivastavagit/live-demo-lab/tree/main/demos/virtual-cloth-tryon" target="_blank" rel="noopener">demos/virtual-cloth-tryon</a></p></div>
+<div class="details">
+<div class="card"><h3>Why I built this</h3><p>Retail AI is where vision meets revenue. Building the realtime version hands-on makes the production tradeoffs concrete. Personal exploration, not a client system.</p></div>
+<div class="card"><h3>Edge cases</h3><ul><li>Hips out of frame, garment length estimated from shoulders</li><li>Side turn compresses torso quad, garment follows honestly</li><li>Cloth colour close to background, tolerance slider</li><li>Permission denied, photo upload fallback</li></ul></div>
+<div class="card"><h3>Failure modes</h3><ul><li>Arms over torso, garment draws over arms, no occlusion mask</li><li>Landmark jitter, exponential smoothing applied</li><li>Busy cloth background, keying leaves halo, feather helps</li></ul></div>
+<div class="card"><h3>Scaling path</h3><p>Realtime overlay on device for mirrors, diffusion try-on on GPU for catalogue pages, garment segmentation once per SKU, cached.</p></div>
+<div class="card"><h3>Security and governance</h3><p>On-device inference, no frame upload, camera only on your click, body data never stored. Production consent and retention design in the doc.</p></div>
+<div class="card"><h3>Discuss with me</h3><ul><li>Realtime overlay versus diffusion VTON economics</li><li>Fit and size prediction from pose</li><li>Returns reduction measurement</li></ul></div>
+</div></section>
+<div class="pager"><a href="../edge-ai-optimizer/">← Previous: Edge AI Optimizer</a><a href="../../index.html#enterprise-demos">Enterprise Demos</a><a href="../realtime-vision-studio/">Realtime Vision Studio →</a></div>
+</main>
+<footer><div class="foot"><span>Manav Shrivastava, Live Demo Lab, Personal Lab</span><span>Real on-device inference, frames never leave your browser</span><a href="../../index.html">All 17 demos</a><a href="https://github.com/manavshrivastavagit/live-demo-lab" target="_blank" rel="noopener">Code and architecture on GitHub</a></div></footer>
+<script type="module" src="app.js"></script>
+</body></html>

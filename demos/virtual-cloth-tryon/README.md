@@ -1,0 +1,69 @@
+# Virtual Cloth Try-On
+
+Personal Lab demo by Manav Shrivastava, built personally to explore the latest AI technology hands-on. Distinct from the nine production enterprise solutions.
+
+Live: https://live-demo-lab.vercel.app/demos/virtual-cloth-tryon/
+Lab: https://live-demo-lab.vercel.app
+
+## What it proves
+
+Realtime virtual cloth try-on on a real webcam. MediaPipe Pose Landmarker Lite tracks 33 body landmarks on-device, shoulders and hips define the torso quadrilateral, and a garment is mesh warped onto the body every frame as the visitor moves. Five built-in garments are rendered in page with alpha. Visitors can upload their own cloth image, alpha kept when present, otherwise corner colour chroma key background removal with tolerance and feather sliders. Controls for garment scale, vertical offset, opacity, mirror preview and landmark display. Snapshot download composited locally. Photo upload fallback runs the same pose model when there is no webcam.
+
+Honest label: realtime 2D garment overlay using pose landmarks and warping. Not diffusion virtual try-on. No fabric physics, wrinkle synthesis or arm occlusion handling. The production diffusion design, IDM-VTON style, is in [architecture.md](architecture.md). Frames, photos and cloth images never leave the browser.
+
+## Workflow
+
+1. Camera or photo frames captured locally
+2. Pose model finds torso landmarks, smoothed across frames
+3. Garment background removed, alpha mask ready
+4. 8 by 8 triangle mesh warp onto torso quad
+5. Overlay, FPS, inference ms, torso confidence, snapshot
+
+## Run locally
+
+Camera needs HTTPS or localhost. Localhost counts as a secure context:
+
+```bash
+cd live-demo-lab
+python3 -m http.server 8000
+# open http://localhost:8000/demos/virtual-cloth-tryon/
+# click Start Camera, allow permission, step back so shoulders and hips show
+```
+
+Manual test checklist:
+
+1. Start camera, teal tee appears on torso and follows movement, turn and step closer.
+2. Switch all five built-in garments, overlay changes instantly.
+3. Upload a shirt photo on white background, background keys out, tune tolerance and feather.
+4. Upload a transparent PNG garment, alpha kept.
+5. Scale, offset and opacity sliders adjust fit live. Mirror toggle flips preview, garment stays aligned.
+6. Show pose landmarks, skeleton points appear.
+7. Snapshot downloads PNG with garment composited.
+8. Deny camera, upload a front facing photo, garment fits, controls redraw instantly.
+9. Stop Camera releases the device.
+
+## Code map
+
+- `index.html` page structure, stage, garment and fit controls, workflow and architecture
+- `app.js` ES module, pose lazy load, camera and photo sources, built-in garment rendering, chroma key, torso quad, mesh warp, stats, snapshot
+- `data/sample.json` model and warp configuration mirrored in app.js
+- `architecture.md` real pipeline plus production diffusion VTON design, multi-cloud mapping, costs, interview topics
+- Shared design: `../../assets/styles.css`
+
+## Evaluation
+
+FPS, inference milliseconds and torso confidence are measured live on the visitor device. Edge cases: hips out of frame with estimated garment length, side turn compression, arms over torso without occlusion mask, cloth colour close to background, permission denied with photo fallback.
+
+## Scaling and discussion
+
+Realtime overlay on device for mirrors and live shopping, diffusion try-on on GPU for catalogue product pages, garment segmentation once per SKU and cached, fit prediction from pose and purchase history.
+
+Discuss: realtime overlay versus diffusion VTON economics, returns reduction measurement, size recommendation, body data privacy and consent.
+
+## Hosting
+
+Primary live: https://live-demo-lab.vercel.app/demos/virtual-cloth-tryon/ (Vercel free Hobby, HTTPS so camera works). Mirror: GitHub Pages and Hugging Face static Space where verified in root README hosting matrix. Any HTTPS static host works, inference is client side.
+
+## Production architecture and cost pack
+
+See [architecture.md](architecture.md) for diffusion VTON pipeline, segmentation, pose, garment warping, multi-cloud service mapping, resource sizing, monthly and yearly cost estimates, scaling, security and interview discussion topics.
