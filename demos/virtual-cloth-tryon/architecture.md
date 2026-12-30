@@ -47,7 +47,7 @@ Stages: person parsing and pose, garment segmentation once per SKU at catalogue 
 
 ## Open-source VTON model comparison, research update
 
-Best open-source alternative in the AnyWear family today is FASHN VTON v1.5. It is not integrated in this demo page, the page runs realtime pose overlay only. The production route is two tiers: realtime pose overlay in the browser for mirrors and live shopping, plus snapshot diffusion try-on through a self-hosted FASHN VTON GPU API for product pages.
+Best open-source alternative in the AnyWear family today is FASHN VTON v1.5. It is integrated live in this demo page through the official Hugging Face Space Gradio API, tested with a real sample generation returning a 576x823 result in 9.6 seconds. The production route is two tiers: realtime pose overlay in the browser for mirrors and live shopping, plus snapshot diffusion try-on through a self-hosted FASHN VTON GPU API for product pages.
 
 | Model | Licence | VRAM | Strengths | Production use |
 |---|---|---:|---|---|
@@ -116,3 +116,8 @@ Observability: queue depth, GPU utilisation, generation latency p50 and p95, qua
 16. Failure communication when try-on looks wrong, answer pointer: confidence display, size disclaimer, easy exit to size chart.
 17. Caching ethics, same shopper same garment, answer pointer: consent, hash keys, deletion on request.
 18. Measuring success, conversion, returns, basket size, answer pointer: randomised holdout, cohort analysis.
+
+
+## Integrated FASHN API contract, as built
+
+Browser calls the official Space directly, CORS verified for the live demo origin. Upload person and garment to `POST /gradio_api/upload`, join `POST /gradio_api/call/try_on` with FileData paths plus category, garment photo type, timesteps, guidance, seed and segmentation_free, then stream `GET /gradio_api/call/try_on/{event_id}` server-sent events until complete or error. Timeout 5 minutes, queue and quota errors surfaced to the visitor, consent gate before any image leaves the device. This free Space tier is for demonstration, production replaces the Space with self-hosted FASHN weights, Docker and FastAPI on GPU workers, signed upload URLs, job queue, result storage with retention policy, abuse limits and quality scoring.

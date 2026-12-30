@@ -22,7 +22,7 @@ input[type=file]{padding:9px 12px}
 <a class="backlink" href="../../index.html#personal-lab">← Back to Personal Lab</a>
 <section class="demo"><div class="kicker">Personal Lab demo 11 of 11</div><h2>Virtual Cloth Try-On</h2>
 <p class="lede">Stand in front of your webcam and try clothes on live. A real MediaPipe pose model tracks your shoulders and hips every frame, and the garment is warped onto your torso in realtime as you move, turn and step closer. Pick a built-in garment or upload your own shirt image. Everything runs in this browser tab, frames never leave your device.</p>
-<p class="note"><b>Honest label:</b> this is realtime 2D garment overlay using pose landmarks and mesh warping, the same family of technique behind webcam fitting rooms. It is not diffusion virtual try-on, which generates photorealistic fabric, folds and lighting on a server GPU. The production architecture for that, IDM-VTON style, is in the architecture doc linked below. <b>Personal Lab:</b> built personally by Manav, distinct from the nine production enterprise solutions.</p>
+<p class="note"><b>Honest label:</b> this is realtime 2D garment overlay using pose landmarks and mesh warping, the same family of technique behind webcam fitting rooms. It is not diffusion virtual try-on, which generates photorealistic fabric, folds and lighting on a server GPU. That photorealistic tier is now live on this page too, the FASHN VTON v1.5 panel below the realtime overlay. <b>Personal Lab:</b> built personally by Manav, distinct from the nine production enterprise solutions.</p>
 <div class="proof"><span class="pill"><b>Personal Lab</b></span><span class="pill">Real pose landmarks</span><span class="pill">Garment mesh warping</span><span class="pill">Upload your own cloth</span><span class="pill">On-device privacy</span></div>
 <div class="panel"><span class="tag">Live pose inference, on-device</span>
 <div style="margin-top:14px"><label>Built-in garments, rendered in page</label>
@@ -70,6 +70,41 @@ input[type=file]{padding:9px 12px}
 </div>
 <div id="fitOut" aria-live="polite"></div>
 </div>
+<div class="panel"><span class="tag">Real FASHN VTON v1.5 diffusion try-on, official Space GPU</span>
+<h3 style="margin-top:12px">FASHN AI Try-On, photorealistic result</h3>
+<p class="note">This panel runs the real <b>FASHN VTON v1.5</b> model, Apache-2.0, mask-free diffusion try-on, on the official Hugging Face Space GPU. Give it a person photo and a garment photo and it generates the person wearing that garment, fabric, folds and lighting included. Verified live from this project: sample pair generated in about 10 seconds.</p>
+<p class="note"><b>Privacy, read first:</b> unlike the realtime overlay above, which never leaves your device, this panel sends the person and garment images to the Hugging Face Space for GPU generation, only when you tick consent and click Generate. Free Space quota applies, queue can be busy.</p>
+<div class="row">
+<div><label>Person image</label><img id="fashnPersonImg" alt="Person for FASHN try-on" style="width:100%;border-radius:12px;display:none">
+<div class="btns"><button class="secondary" id="fashnWebcamSnap">Use Webcam Snapshot</button><button class="secondary" id="fashnSamplePerson">Sample Person</button></div>
+<label for="fashnPersonFile">Or upload person photo</label><input type="file" id="fashnPersonFile" accept="image/*"></div>
+<div><label>Garment image</label><img id="fashnGarmentImg" alt="Garment for FASHN try-on" style="width:100%;border-radius:12px;display:none">
+<div class="btns"><button class="secondary" id="fashnSampleGarment">Sample Garment</button></div>
+<label for="fashnGarmentFile">Or upload garment photo</label><input type="file" id="fashnGarmentFile" accept="image/*"></div>
+</div>
+<div class="row">
+<div><label for="fashnCategory">Category</label><select id="fashnCategory"><option value="tops" selected>Tops</option><option value="bottoms">Bottoms</option><option value="one-pieces">One-pieces</option></select></div>
+<div><label for="fashnPhotoType">Garment photo type</label><select id="fashnPhotoType"><option value="model" selected>On model</option><option value="flat-lay">Flat lay</option></select></div>
+<div><label for="fashnSteps">Sampling steps, 10 to 50</label><input type="number" id="fashnSteps" min="10" max="50" value="30"></div>
+<div><label for="fashnGuidance">Guidance scale, 1.0 to 3.0</label><input type="number" id="fashnGuidance" min="1" max="3" step="0.1" value="1.5"></div>
+<div><label for="fashnSeed">Seed</label><input type="number" id="fashnSeed" value="42"></div>
+<div><label class="check"><input type="checkbox" id="fashnSegFree" checked> Segmentation free</label></div>
+</div>
+<label class="check" style="margin-top:14px"><input type="checkbox" id="fashnConsent"> I consent to sending these two images to the official FASHN Hugging Face Space for generation</label>
+<div class="btns"><button id="fashnGenerate">Generate with FASHN VTON v1.5</button></div>
+<div><label>Status</label><p class="note" id="fashnStatus" aria-live="polite">Sample person and garment loaded from the official Space assets. Tick consent and click Generate for a real diffusion result.</p></div>
+<div id="fashnResultWrap" style="display:none">
+<label>Before and after, drag to compare</label>
+<div style="position:relative;max-width:560px;margin:10px auto;border-radius:16px;overflow:hidden;border:1px solid var(--line)">
+<img id="fashnBefore" alt="Before, original person" style="display:block;width:100%">
+<div id="fashnAfterWrap" style="position:absolute;inset:0;clip-path:inset(0 50% 0 0)"><img id="fashnAfter" alt="After, FASHN VTON result" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+</div>
+<input type="range" id="fashnCompare" min="0" max="100" value="50" aria-label="Before after comparison slider" style="width:100%">
+<div class="statgrid"><div class="stat"><b id="fashnTime">-</b><span>generation time</span></div><div class="stat"><b>FASHN VTON v1.5</b><span>Apache-2.0 model</span></div></div>
+<div class="btns"><a id="fashnDownload" href="#" download="fashn-tryon-result.webp" target="_blank" rel="noopener"><button class="secondary" type="button">Download Result</button></a></div>
+</div>
+<p class="note">Model credit: <a href="https://huggingface.co/fashn-ai/fashn-vton-1.5" target="_blank" rel="noopener">fashn-ai/fashn-vton-1.5 on Hugging Face</a> · <a href="https://huggingface.co/spaces/fashn-ai/fashn-vton-1.5" target="_blank" rel="noopener">Official Space</a> · <a href="https://github.com/fashn-ai/fashn-vton-1.5" target="_blank" rel="noopener">GitHub</a>. Production route: self-host the same Apache-2.0 weights behind Docker and FastAPI on one 8 GB class GPU, design and costs in the architecture doc.</p>
+</div>
 <div class="panel"><h3>How the fitting works</h3>
 <div class="details">
 <div class="card"><h3>Pose landmarks</h3><p>MediaPipe Pose Landmarker Lite finds 33 body points per frame. Shoulders, points 11 and 12, and hips, points 23 and 24, define your torso quadrilateral, smoothed across frames to stop jitter.</p></div>
@@ -92,4 +127,5 @@ input[type=file]{padding:9px 12px}
 </main>
 <footer><div class="foot"><span>Manav Shrivastava, Live Demo Lab, Personal Lab</span><span>Real on-device inference, frames never leave your browser</span><a href="../../index.html">All 17 demos</a><a href="https://github.com/manavshrivastavagit/live-demo-lab" target="_blank" rel="noopener">Code and architecture on GitHub</a></div></footer>
 <script type="module" src="app.js"></script>
+<script src="fashn.js"></script>
 </body></html>

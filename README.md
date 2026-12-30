@@ -35,7 +35,7 @@ Built personally to explore the latest AI technology hands-on, distinct from the
 | Voice-to-Action Assistant | https://live-demo-lab.vercel.app/demos/voice-to-action-assistant/ | Personal Lab, latest tech exploration | Browser interactive, synthetic data |
 | AI Security Red Team Lab | https://live-demo-lab.vercel.app/demos/ai-security-red-team/ | Personal Lab, latest tech exploration | Browser interactive, synthetic data |
 | Edge AI Optimizer | https://live-demo-lab.vercel.app/demos/edge-ai-optimizer/ | Personal Lab, latest tech exploration | Browser interactive, synthetic data |
-| Virtual Cloth Try-On | https://live-demo-lab.vercel.app/demos/virtual-cloth-tryon/ | Personal Lab, latest tech exploration | Real webcam pose landmarks, garment mesh warp on-device |
+| Virtual Cloth Try-On | https://live-demo-lab.vercel.app/demos/virtual-cloth-tryon/ | Personal Lab, latest tech exploration | Real webcam pose overlay on-device plus integrated FASHN VTON v1.5 diffusion via official Space |
 
 Real models and Space: https://huggingface.co/manavshrivastava and https://huggingface.co/spaces/manavshrivastava/ticket-triage
 
