@@ -43,7 +43,22 @@ flowchart LR
   QC --> CDN["Result image CDN, signed URL, TTL"]
 ```
 
-Stages: person parsing and pose, garment segmentation once per SKU at catalogue ingest, cloth-agnostic masking, diffusion generation with garment features injected through cross-attention and a garment encoder, super-resolution where needed, automated quality scoring with retry or fallback to realtime overlay. Latency target 5 to 20 seconds async for product pages, realtime overlay stays the in-store mirror and live shopping path. Two products, one garment catalogue service feeding both.
+Stages: person parsing and pose, garment segmentation once per SKU at catalogue ingest, cloth-agnostic masking, diffusion generation, FASHN VTON v1.5 self-hosted as the recommended open model, garment features injected through cross-attention and a garment encoder, super-resolution where needed, automated quality scoring with retry or fallback to realtime overlay. Latency target 5 to 20 seconds async for product pages, realtime overlay stays the in-store mirror and live shopping path. Two products, one garment catalogue service feeding both.
+
+## Open-source VTON model comparison, research update
+
+Best open-source alternative in the AnyWear family today is FASHN VTON v1.5. It is not integrated in this demo page, the page runs realtime pose overlay only. The production route is two tiers: realtime pose overlay in the browser for mirrors and live shopping, plus snapshot diffusion try-on through a self-hosted FASHN VTON GPU API for product pages.
+
+| Model | Licence | VRAM | Strengths | Production use |
+|---|---|---:|---|---|
+| FASHN VTON v1.5 | Apache-2.0, commercial use allowed | About 8 GB | Mask-free, no human parsing mask needed, tops, bottoms and one-pieces | Recommended self-host GPU API, snapshot diffusion tier |
+| IDM-VTON | CC BY-NC-SA, research only | 16 GB class | Strong texture detail and garment fidelity | Research benchmark only, licence blocks commercial deployment |
+| CatVTON | Non-commercial, code removed from public repo | About 8 GB | Fast, lightweight, mask-free variants | Not deployable commercially, availability risk |
+| OOTDiffusion | Research terms | 12 GB class | Early open diffusion try-on, outfit combinations | Superseded, quality and speed behind FASHN |
+| Leffa | MIT code, data terms need checking | 12 GB class | Flow-based, good structure preservation | Candidate only after dataset and weights terms are verified |
+| CatV2TON, MagicTryOn | Non-commercial | Video GPU class | Video virtual try-on, temporal consistency | Research watchlist for video shopping, not commercial |
+
+Licence check is part of model selection, not an afterthought: weights, code and training data terms all need review before commercial use. FASHN VTON v1.5 Apache-2.0 with about 8 GB VRAM fits a single L4 or A10G class GPU per worker, which keeps the small and medium tier costs in the table above realistic. AnyWear style closed APIs remain the buy option when volume is low or time to market dominates.
 
 ## Multi-cloud service mapping
 

@@ -9,7 +9,7 @@ Lab: https://live-demo-lab.vercel.app
 
 Realtime virtual cloth try-on on a real webcam. MediaPipe Pose Landmarker Lite tracks 33 body landmarks on-device, shoulders and hips define the torso quadrilateral, and a garment is mesh warped onto the body every frame as the visitor moves. Five built-in garments are rendered in page with alpha. Visitors can upload their own cloth image, alpha kept when present, otherwise corner colour chroma key background removal with tolerance and feather sliders. Controls for garment scale, vertical offset, opacity, mirror preview and landmark display. Snapshot download composited locally. Photo upload fallback runs the same pose model when there is no webcam.
 
-Honest label: realtime 2D garment overlay using pose landmarks and warping. Not diffusion virtual try-on. No fabric physics, wrinkle synthesis or arm occlusion handling. The production diffusion design, IDM-VTON style, is in [architecture.md](architecture.md). Frames, photos and cloth images never leave the browser.
+Honest label: realtime 2D garment overlay using pose landmarks and warping. Not diffusion virtual try-on. No fabric physics, wrinkle synthesis or arm occlusion handling. The production diffusion design is in [architecture.md](architecture.md), including the open-source model comparison: FASHN VTON v1.5, Apache-2.0 commercial, mask-free, about 8 GB VRAM, recommended self-host GPU API for snapshot diffusion try-on, versus IDM-VTON and CatVTON research-only licences. FASHN is researched and recommended there, not integrated in this page. Frames, photos and cloth images never leave the browser.
 
 ## Workflow
 
